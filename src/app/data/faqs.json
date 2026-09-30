@@ -1,0 +1,200 @@
+{
+  "pricing": [
+    {
+      "question": "How is pricing charged?",
+      "answer": "Pricing is charged per contractor, per month, based on the plan that fits your business."
+    },
+    {
+      "question": "Are there any setup or hidden fees?",
+      "answer": "No. Pricing is transparent, with payroll tools, reporting, payout management, and support included in every plan."
+    },
+    {
+      "question": "What support is included?",
+      "answer": "Every plan includes support for day-to-day payroll operations, with additional support options available for larger teams."
+    },
+    {
+      "question": "Can contractors receive payouts in USD or local currencies?",
+      "answer": "Yes. Contractors can receive payouts in USD or supported local currencies, depending on market availability."
+    },
+    {
+      "question": "Can pricing scale as our team grows?",
+      "answer": "Yes. Pricing scales with contractor volume, and custom pricing is available for larger teams."
+    },
+    {
+      "question": "Do you offer custom pricing for larger teams?",
+      "answer": "Yes. Speak with our team about tailored pricing for higher contractor volumes or more complex payroll needs."
+    }
+  ],
+  "product-global-payroll": [
+    {
+      "question": "Can I pay my entire team in one payroll run, even if they're in different countries?",
+      "answer": "Yes, you approve once in your business currency. Bencch converts and routes the amounts to each team member in their preferred currency. One approval covers everyone."
+    },
+    {
+      "question": "How does Bennch handle exchange rates?",
+      "answer": "Exchange rates are applied at the point of payroll processing with full transparency. You see the exact rate used for each conversion before you approve the run."
+    },
+    {
+      "question": "Can I run different pay schedules for different countries?",
+      "answer": "Yes. Different teams can operate on different schedules, monthly, biweekly, or otherwise. Bencch tracks each cycle separately and allows you to process them independently or together."
+    },
+    {
+      "question": "How fast do payments reach team members?",
+      "answer": "It depends on the destination. Bencch routes payments through local rails, so most arrive within minutes to one business day."
+    },
+    {
+      "question": "What types of workers can I pay through global payroll?",
+      "answer": "Contractors. Bencch allows you to onboard, manage, and pay contractors from one platform."
+    },
+    {
+      "question": "Do my team members get payslips automatically?",
+      "answer": "Yes. After every payroll cycle, each contractor receives an automatic payment summary showing the full payment amount and currency. Payment history is accessible anytime via self-service."
+    }
+  ],
+  "product-eor": [
+    {
+      "question": "What is Employee of Record?",
+      "answer": "Employee of Record is a payroll and statutory compliance service. Bencch processes payroll, calculates and remits deductions like PAYE, pension, and health insurance on your behalf so your employees are paid accurately and in full compliance with local law."
+    },
+    {
+      "question": "Do I need a local entity to use Bencch?",
+      "answer": "Yes. Bencch is built for businesses already registered and operating in their markets. If you're in any of our supported countries, you can use Bencch to manage payroll and statutory compliance for your employees."
+    },
+    {
+      "question": "What statutory deductions does Bencch handle?",
+      "answer": "Bencch handles all mandatory deductions required by local law, from PAYE to pension to health insurance. The specifics vary by country, and Bencch applies the correct rates and files automatically."
+    },
+    {
+      "question": "How does Bencch stay current with regulatory changes?",
+      "answer": "Statutory requirements change. Bencch monitors legislative updates across every supported jurisdiction and applies new rates automatically so you never have to track changes yourself."
+    },
+    {
+      "question": "Can I use Bencch if I operate in multiple countries?",
+      "answer": "At the moment, Bencch processes employee payroll for only Nigerian businesses. Businesses that operate in multiple jurisdictions can use the Cross-Border payroll solution mainly for contractors."
+    },
+    {
+      "question": "What do my employees see?",
+      "answer": "Your employees receive detailed payslips each cycle showing gross pay, deductions, and net pay and get paid in local currency, on time."
+    },
+    {
+      "question": "What happens if I need to offboard an employee?",
+      "answer": "Bencch calculates final pay, including outstanding leave, prorated deductions, and applicable entitlements and completes all necessary filings."
+    }
+  ],
+  "product-workforce-intelligence": [
+    {
+      "question": "What data does the dashboard pull from?",
+      "answer": "Everything pulls from your existing Bencch payroll data, compensation, headcount, tax filings, onboarding, and payment history. The moment you process payroll, your intelligence dashboard is live."
+    },
+    {
+      "question": "How does the AI insights work?",
+      "answer": "Bencch AI reads your payroll and workforce data continuously, flagging anomalies, surfacing trends, and delivering recommendations right where you need them."
+    },
+    {
+      "question": "Can I customise what the dashboard shows?",
+      "answer": "The default view surfaces your most critical data first, from total cost, headcount trends, compliance status, and recent activity. Drill into any module, filter by team, country, or worker type, and export reports as needed."
+    },
+    {
+      "question": "Can I export reports from the dashboard?",
+      "answer": "Yes. Any dashboard view can be exported as a clean report ready to share with your board, CFO, or accountant. Reports reflect live data at the point of export."
+    },
+    {
+      "question": "Who on my team can access the dashboard?",
+      "answer": "Access is role-based. You control who sees what. Permissions are set per user, so sensitive payroll data stays with the people who need it."
+    },
+    {
+      "question": "Is Workforce Intelligence included in my plan or is it a separate add-on?",
+      "answer": "If you're running payroll on Bencch, the dashboard is already available."
+    }
+  ],
+  "startups": [
+    {
+      "question": "Can I pay my entire team in one payroll run, even if they're in different countries?",
+      "answer": "Yes, you approve once in your business currency. Bencch converts and routes the amounts to each team member in their preferred currency. One approval covers everyone."
+    },
+    {
+      "question": "How does Bennch handle exchange rates?",
+      "answer": "Exchange rates are applied at the point of payroll processing with full transparency. You see the exact rate used for each conversion before you approve the run."
+    },
+    {
+      "question": "Can I run different pay schedules for different countries?",
+      "answer": "Yes. Different teams can operate on different schedules, monthly, biweekly, or otherwise. Bencch tracks each cycle separately and allows you to process them independently or together."
+    },
+    {
+      "question": "Can I export reports from the dashboard?",
+      "answer": "Yes. Any dashboard view can be exported as a clean report ready to share with your board, CFO, or accountant. Reports reflect live data at the point of export."
+    },
+    {
+      "question": "What types of workers can I pay through global payroll?",
+      "answer": "Contractors. Bencch allows you to onboard, manage, and pay contractors from one platform."
+    },
+    {
+      "question": "Do my team members get payslips automatically?",
+      "answer": "Yes. After every payroll cycle, each contractor receives an automatic payment summary showing the full payment amount and currency. Payment history is accessible anytime via self-service."
+    },
+    {
+      "question": "What happens if I need to offboard an employee?",
+      "answer": "Bencch calculates final pay, including outstanding leave, prorated deductions, and applicable entitlements and completes all necessary filings."
+    },
+    {
+      "question": "Is my payroll data secure?",
+      "answer": "Yes. End-to-end encryption, role-based access controls, and industry-standard compliance. Your payroll data is only accessible to people you authorise."
+    },
+    {
+      "question": "Can I switch to Bencch from my current payroll setup?",
+      "answer": "Yes. Most teams transition within a single pay cycle. Import your team data, let each person verify their details, and you'll be live on Bencch by the next payday."
+    }
+  ],
+  "consulting": [
+    {
+      "question": "Can I pay full-time engineers and independent talent from the same payroll run?",
+      "answer": "Yes. Employees and contractors share one workflow. Classification is set at onboarding. Bencch handles the rest automatically."
+    },
+    {
+      "question": "How do you handle different pay structures?",
+      "answer": "Monthly, hourly, milestone, or retainer, all configurable per person. Different team members can operate on different pay frequencies within the same system."
+    },
+    {
+      "question": "Can our team see their own payment details?",
+      "answer": "Yes. Every team member gets a self-service profile where they can view payslips, payment history, and tax documents."
+    },
+    {
+      "question": "How does worker classification work?",
+      "answer": "Set each person's classification during onboarding, employee or contractor. Bencch applies the correct tax, compliance, and payment logic automatically, country by country."
+    },
+    {
+      "question": "We have engineers in five different countries. Can Bencch handle that?",
+      "answer": "Yes. Settle payroll once in your business currency. Each team member receives theirs in USD or supported currencies directly to their bank account."
+    }
+  ],
+  "talent": [
+    {
+      "question": "Can I run payroll for hundreds of deployed workers in a single batch?",
+      "answer": "Yes. Bencch supports bulk payroll processing grouped by client, country, or schedule. Review, approve, done, whether it's 50 people or 500."
+    },
+    {
+      "question": "Can I generate reports that are ready to share with clients?",
+      "answer": "Yes. Bencch generates client-level payroll summaries, cost breakdowns, payment statuses, and compliance documentation, all available same day."
+    },
+    {
+      "question": "Can I manage multiple clients' contractors from one account?",
+      "answer": "Yes. Each client gets their own workspace. Bencch keeps payroll, documentation, and payment tracking separate per client all managed from a single dashboard."
+    },
+    {
+      "question": "What if a client engagement scales from 30 to 150 deployed workers in a quarter?",
+      "answer": "The workflow doesn't change. Add new workers, let them self-onboard, assign them to a client, and they're included in the next pay cycle."
+    },
+    {
+      "question": "Is there a limit to how many clients or deployed workers we can manage?",
+      "answer": "No. Bencch is built for firms operating at scale. Add clients, workers, and countries while the infrastructure handles the growth."
+    },
+    {
+      "question": "How does Bencch protect our margins?",
+      "answer": "Every calculation is automated, the record is audit-ready, and payment is traceable. Fewer errors, penalties, and client escalations."
+    },
+    {
+      "question": "Can deployed workers onboard themselves?",
+      "answer": "Yes. Each person self-onboards through a guided flow, profile, bank details, tax documents, and compliance forms. By deployment, everything is captured and verified."
+    }
+  ]
+}
