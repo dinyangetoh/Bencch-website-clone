@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { PageMotion } from "./components/page-motion";
 import { useEffect, useRef, useState } from "react";
 
 const reference = "https://diverse-favorites-791671.framer.app";
@@ -44,11 +45,15 @@ function Artwork({
   alt = "",
   className = "",
   eager = false,
+  reveal,
+  delay = 0,
 }: {
   name: AssetName;
   alt?: string;
   className?: string;
   eager?: boolean;
+  reveal?: "up" | "scale";
+  delay?: number;
 }) {
   return (
     <Image
@@ -59,6 +64,9 @@ function Artwork({
       unoptimized
       loading={eager ? "eager" : "lazy"}
       className={className}
+      data-reveal={reveal}
+      data-delay={delay}
+      data-damping={reveal === "scale" ? 30 : undefined}
     />
   );
 }
@@ -240,8 +248,10 @@ function Workflow() {
         />
       </div>
       <div className="workflow-content">
-        <h2 id="workflow-heading">Run payroll in less time</h2>
-        <p className="workflow-intro">
+        <h2 id="workflow-heading" data-reveal="up" data-damping="40">
+          Run payroll in less time
+        </h2>
+        <p className="workflow-intro" data-reveal="up" data-delay="200">
           Streamline HR processes and empower your team with our products.
           Facilitate manage employee data.
         </p>
@@ -316,6 +326,8 @@ function Testimonials() {
   return (
     <section
       className="testimonials container"
+      data-reveal="up"
+      data-damping="40"
       aria-label="Customer testimonials"
       aria-roledescription="carousel"
     >
@@ -384,7 +396,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-content">
-        <div className="footer-brand">
+        <div className="footer-brand" data-reveal="up">
           <Link href="/" aria-label="Bencch home">
             <Artwork name="logo" alt="Bencch" />
           </Link>
@@ -423,8 +435,13 @@ function Footer() {
               ],
             },
             { title: "Who we serve", links: audienceLinks },
-          ].map((column) => (
-            <div className="footer-column" key={column.title}>
+          ].map((column, index) => (
+            <div
+              className="footer-column"
+              key={column.title}
+              data-reveal="up"
+              data-delay={(index + 1) * 100}
+            >
               <h3>{column.title}</h3>
               {column.links.map(([text, path]) => (
                 <a href={destination(path)} key={path}>
@@ -451,19 +468,23 @@ export default function Home() {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
+      <PageMotion />
       <Header />
       <main id="main-content">
         <section className="hero">
           <div className="container">
             <div className="hero-copy">
               <a className="announcement" href={destination("get-started")}>
-                <span>NEW</span>Announcing Employee Payroll of Nigeria
+                <span className="announcement-badge">NEW</span>
+                <span className="announcement-text">
+                  Announcing Employee Payroll of Nigeria
+                </span>
               </a>
-              <h1>
+              <h1 data-reveal="headline">
                 Your team works hard,
                 <br className="desktop-break" /> paying them shouldn’t be
               </h1>
-              <p className="hero-description">
+              <p className="hero-description" data-reveal="up" data-delay="200">
                 Run payroll across borders with accuracy and control. Onboard
                 your team, manage approvals, and handle payroll payments from a
                 single platform
@@ -511,10 +532,16 @@ export default function Home() {
           id="who-we-serve"
           aria-labelledby="audiences-heading"
         >
-          <h2 id="audiences-heading">Built for workforce of all sizes</h2>
+          <h2 id="audiences-heading" data-reveal="up">
+            Built for workforce of all sizes
+          </h2>
           <div className="audience-grid">
-            {audiences.map((audience) => (
-              <article key={audience.title}>
+            {audiences.map((audience, index) => (
+              <article
+                key={audience.title}
+                data-reveal="up"
+                data-delay={[100, 200, 400][index]}
+              >
                 <h3>
                   <Artwork name={audience.icon} />
                   {audience.title}
@@ -529,12 +556,16 @@ export default function Home() {
           id="products"
           aria-labelledby="features-heading"
         >
-          <h2 id="features-heading">
+          <h2 id="features-heading" data-reveal="up">
             Everything you need to manage
             <br className="desktop-break" /> payroll in one place
           </h2>
           <div className="feature-grid">
-            <article className="feature-card">
+            <article
+              className="feature-card"
+              data-reveal="right"
+              data-damping="40"
+            >
               <p className="eyebrow">Payroll Management</p>
               <h3>Simplify Your Payroll Process</h3>
               <p>
@@ -550,7 +581,11 @@ export default function Home() {
                 </div>
               </div>
             </article>
-            <article className="feature-card compliance">
+            <article
+              className="feature-card compliance"
+              data-reveal="left"
+              data-damping="40"
+            >
               <p className="eyebrow">Taxes &amp; Employee Benefits</p>
               <h3>Reliable Compliance, Built-in</h3>
               <p>
@@ -566,7 +601,11 @@ export default function Home() {
               </div>
             </article>
           </div>
-          <article className="wide-feature cross-border">
+          <article
+            className="wide-feature cross-border"
+            data-reveal="up"
+            data-damping="40"
+          >
             <div className="wide-feature-copy">
               <p className="eyebrow">
                 <Artwork name="sparkle" />
@@ -582,7 +621,11 @@ export default function Home() {
             </div>
             <Metrics />
           </article>
-          <article className="wide-feature intelligence">
+          <article
+            className="wide-feature intelligence"
+            data-reveal="up"
+            data-damping="40"
+          >
             <div className="wide-feature-copy">
               <p className="eyebrow">
                 <Artwork name="sparkle" />
@@ -604,7 +647,7 @@ export default function Home() {
         <section className="closing-section">
           <div className="closing container">
             <div className="closing-copy">
-              <p className="closing-eyebrow">
+              <p className="closing-eyebrow" data-reveal="up">
                 <span className="desktop-cta-copy">
                   Run payroll on one platform, globally
                 </span>
@@ -613,21 +656,34 @@ export default function Home() {
                   <br /> for today&apos;s workforce
                 </span>
               </p>
-              <h2>Payroll your team can count on</h2>
-              <p>
+              <h2 data-reveal="up" data-delay="100">
+                Payroll your team can count on
+              </h2>
+              <p data-reveal="up" data-delay="200">
                 Set up in under 10 minutes and run your first payroll today.
               </p>
-              <GetStarted variant="button-light" arrow />
+              <div className="closing-button" data-reveal="up" data-delay="300">
+                <GetStarted variant="button-light" arrow />
+              </div>
             </div>
             <div className="closing-art">
               <Artwork
                 name="efficiency"
+                reveal="scale"
+                delay={100}
                 alt="90% improvement in teamwork efficiency"
               />
               <div>
-                <Artwork name="payments" alt="Team payments approval" />
+                <Artwork
+                  reveal="scale"
+                  delay={300}
+                  name="payments"
+                  alt="Team payments approval"
+                />
                 <Artwork
                   name="businesses"
+                  reveal="scale"
+                  delay={200}
                   alt="500+ businesses already joined"
                 />
               </div>

@@ -277,7 +277,11 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 24px;
-  border: 1px solid #638350;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #e6e7e4;
+  border: 0;
   border-radius: 30px;
   padding: 6px 24px 6px 6px;
   min-height: 40px;
@@ -285,7 +289,7 @@ button:focus-visible {
   line-height: 20px;
   color: #263b1e;
 }
-.announcement > span {
+.announcement-badge {
   background: #b1f489;
   border: 1px solid #315d20;
   border-radius: 100px;
@@ -1376,5 +1380,65 @@ button:focus-visible {
   }
   .button:hover {
     transform: none;
+  }
+}
+
+/* Six-second rotating border marquee from the reference announcement. */
+.announcement::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  top: -299px;
+  right: -42px;
+  bottom: -233px;
+  left: 0;
+  border-radius: 32px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    #c4ccc4 0deg,
+    #116903 360deg
+  );
+  animation: announcement-marquee 6s linear infinite;
+  pointer-events: none;
+}
+.announcement::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--surface);
+  pointer-events: none;
+}
+.announcement-badge {
+  flex-shrink: 0;
+}
+.announcement-text {
+  white-space: nowrap;
+}
+.announcement[data-motion-paused="true"]::before,
+.announcement:hover::before,
+.announcement:focus-visible::before {
+  animation-play-state: paused;
+}
+@keyframes announcement-marquee {
+  from {
+    transform: rotate(90deg);
+  }
+  to {
+    transform: rotate(450deg);
+  }
+}
+.closing-button {
+  display: flow-root;
+}
+/* Keep the moving card edges from creating a horizontal scrollbar. */
+#main-content {
+  overflow-x: clip;
+}
+@media (prefers-reduced-motion: reduce) {
+  .announcement::before {
+    animation: none;
+    transform: rotate(90deg);
   }
 }
