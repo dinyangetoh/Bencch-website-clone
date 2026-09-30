@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HomePreviewMotion } from "./components/home-preview-motion";
 import { WorkforceFeatureArt } from "./components/workforce-visuals";
 import {
   Artwork,
@@ -210,7 +211,8 @@ function Metrics({ intelligence = false }: { intelligence?: boolean }) {
 export default function Home() {
   return (
     <>
-      <main id="main-content">
+      <main id="main-content" className="home-page">
+        <HomePreviewMotion />
         <section className="hero">
           <div className="container">
             <div className="hero-copy">
@@ -362,7 +364,7 @@ export default function Home() {
             <Metrics />
           </article>
           <article
-            className="wide-feature intelligence"
+            className="wide-feature intelligence home-workforce-feature"
             data-reveal="up"
             data-damping="40"
           >
@@ -420,21 +422,15 @@ export default function Home() {
             <div className="closing-art">
               <Artwork
                 name="efficiency"
-                reveal="scale"
-                delay={100}
                 alt="90% improvement in teamwork efficiency"
               />
               <div>
                 <Artwork
-                  reveal="scale"
-                  delay={300}
                   name="payments"
                   alt="Team payments approval"
                 />
                 <Artwork
                   name="businesses"
-                  reveal="scale"
-                  delay={200}
                   alt="500+ businesses already joined"
                 />
               </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PayrollFeaturePreview } from "./payroll-visuals";
 import Link from "next/link";
 import reference from "../data/reference.json";
 import faqs from "../data/faqs.json";
@@ -365,9 +366,9 @@ export function IntelligencePage() {
               Understand the impact.
             </h1>
             <p className="hero-description" data-reveal="up" data-delay="200">
-              Connect company goals, team progress, and individual
-              contributions. See what’s moving forward, where support is needed,
-              and the work behind every outcome.
+              Connect the tools your team works in. Bencch’s agent brings the
+              work together so you can understand contributions, track goals,
+              and see the impact behind every outcome.
             </p>
             <div className="benefits">
               <p>
@@ -479,6 +480,15 @@ export function IntelligencePage() {
             </div>
           </article>
         </div>
+        <article className="wide-feature wf-integrations-feature" id="connected-tools" data-reveal="up" data-damping="40">
+          <div className="wide-feature-copy">
+            <p className="eyebrow"><Artwork name="sparkle" /> Connected tools</p>
+            <h3>Your tools. One informed agent.</h3>
+            <p>Connect Slack, GitHub, Jira, Notion, HubSpot, and Linear. Your agent uses conversations, project updates, code, documents, and customer activity to understand the work your team has done.</p>
+            <GetStarted variant="button-dark" arrow />
+          </div>
+          <div className="wf-wide-art"><WorkforceFeatureArt kind="connections" /></div>
+        </article>
         <article
           className="wide-feature cross-border wf-connected-feature"
           id="work-graph"
@@ -520,7 +530,8 @@ export function IntelligencePage() {
             </h3>
             <p>
               Explore what changed, which goals need attention, and what’s
-              blocking the team. Follow each answer back to the work behind it.
+              blocking the team. Your agent draws on connected tools and links
+              answers to the source records behind them.
             </p>
             <GetStarted variant="button-dark" arrow />
           </div>
@@ -529,8 +540,8 @@ export function IntelligencePage() {
           </div>
         </article>
         <p className="wf-preview-note">
-          Product illustrations use sample goals, contributions, and AI
-          responses from the Bencch demo workspace.
+          Product illustrations use sample connections, goals, contributions,
+          and agent responses.
         </p>
       </section>
       <section
@@ -542,23 +553,23 @@ export function IntelligencePage() {
         </div>
         <div>
           <h2 id="wf-workflow-heading" data-reveal="up">
-            From company goals
+            From connected tools
             <br />
             to everyday impact
           </h2>
           <p className="workflow-intro">
-            Move from the big picture into the work behind it, with a shared
-            view at every level.
+            Give your agent the context to turn everyday work into a shared
+            understanding of progress.
           </p>
           <div className="wf-workflow-steps">
             {[
               {
-                title: "Start with the company",
-                text: "See your teams, overall goal progress, and the objectives that need leadership attention.",
+                title: "Connect your work tools",
+                text: "Bring together the tools your team already uses, from Slack conversations and GitHub pull requests to Jira issues and Notion docs.",
               },
               {
-                title: "Explore a team’s progress",
-                text: "Connect goals and key results with initiatives, contributors, and the blockers affecting delivery.",
+                title: "Let your agent connect the work",
+                text: "The agent uses information from connected tools to bring work, contributors, and goals into context.",
               },
               {
                 title: "Understand the outcome",
@@ -612,12 +623,9 @@ export function GlobalPayrollPage() {
     <>
       <SplitHero route="product-global-payroll" />
       <section className="global-features container">
-        {[
-          "dGAecWbQA541LaM1U3SUAw3xRf0.webp",
-          "80tpsRMXSL33Lknnf0obCe2B8VQ.webp",
-          "wL0J3S7LUrVopz97eLbighzgjY.webp",
-          "vrgUiCegX5vdEiOQpCW7GX3o.webp",
-        ].map((file, i) => {
+        {([
+          "flexible", "global", "smart", "insights",
+        ] as const).map((kind, i) => {
           const titles = [
             "Flexible payroll",
             "Global payments",
@@ -626,11 +634,11 @@ export function GlobalPayrollPage() {
           ];
           const index = text.findIndex((t) => t.text === titles[i]);
           return (
-            <article key={file} data-reveal="up">
+            <article key={kind} data-reveal="up">
               <span className="step-number">{i + 1}</span>
               <h2>{text[index]?.text || text[first].text}</h2>
               <p>{text[index + 1].text}</p>
-              <Picture file={file} />
+              <PayrollFeaturePreview kind={kind} />
             </article>
           );
         })}

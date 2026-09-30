@@ -287,6 +287,8 @@
   padding: 75px 0;
 }
 .global-features article {
+  display: flex;
+  flex-direction: column;
   position: relative;
   padding: 35px;
   background: #f5f7f2;
@@ -297,11 +299,63 @@
   font-size: 32px;
   margin: 20px 0 16px;
 }
-.global-features article > img {
+.global-features article > p { min-height: 77px; }
+.payroll-preview {
   width: 100%;
   height: 280px;
-  object-fit: contain;
   margin-top: 25px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e7eae4;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #181d16;
+  text-align: left;
+}
+.payroll-preview-heading, .payroll-preview-line, .payroll-preview-control,
+.payroll-preview-payment, .payroll-preview-total > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.payroll-preview-heading > strong { font-size: 16px; font-weight: 600; letter-spacing: -.4px; }
+.payroll-preview-badge { background: #eef6e7; color: #4d7f35; padding: 6px 9px; border-radius: 9px; font-size: 11px; white-space: nowrap; }
+.payroll-preview-panel { background: #f4f5f3; border-radius: 18px; padding: 6px 16px; flex: 1; }
+.payroll-preview-line { padding: 12px 0; font-size: 13px; }
+.payroll-preview-line > span { color: #646960; }
+.payroll-preview-line > strong { font-weight: 500; text-align: right; }
+.payroll-preview-line + .payroll-preview-line, .payroll-preview-control + .payroll-preview-control { border-top: 1px solid #e5e8e1; }
+.payroll-preview-footer { display: flex; gap: 8px; align-items: center; font-size: 12px; color: #61685b; }
+.payroll-preview-check { display: grid; place-items: center; flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: #eaf6de; color: #4c7d31; font-size: 12px; }
+.payroll-preview-payments { display: grid; grid-template-rows: repeat(3, 1fr); gap: 8px; padding: 8px; border-radius: 18px; background: #f4f5f3; flex: 1; }
+.payroll-preview-payment { background: white; border-radius: 12px; padding: 8px 10px; gap: 10px; }
+.payroll-preview-payment img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.payroll-preview-payment > div { flex: 1; }
+.payroll-preview-payment strong, .payroll-preview-control strong { display: block; font-size: 13px; font-weight: 500; }
+.payroll-preview-payment b { font-weight: 500; font-size: 14px; white-space: nowrap; }
+.payroll-preview-payment div > span, .payroll-preview-control div > span { display: block; font-size: 11px; color: #646960; margin-top: 4px; }
+.payroll-preview-control { padding: 13px 0; }
+.payroll-preview-toggle { width: 32px; height: 19px; border-radius: 20px; background: #d5dbd0; padding: 3px; flex-shrink: 0; }
+.payroll-preview-toggle i { display: block; width: 13px; height: 13px; border-radius: 50%; background: white; }
+.payroll-preview-toggle.is-on { background: #85b56a; }
+.payroll-preview-toggle.is-on i { margin-left: auto; }
+.payroll-preview-total { padding: 18px; }
+.payroll-preview-total > span { font-size: 14px; color: #646960; }
+.payroll-preview-total > div { margin-top: 12px; }
+.payroll-preview-total strong { font-size: clamp(28px, 3vw, 42px); font-weight: 600; letter-spacing: -1.5px; }
+.payroll-preview-breakdown { font-size: 12px; color: #646960; border-top: 1px solid #e2e6dc; padding-top: 12px; }
+@media (max-width: 767px) {
+  .global-features article > p { min-height: 0; }
+  .payroll-preview { padding: 16px; height: auto; min-height: 280px; border-radius: 20px; }
+  .payroll-preview-panel { padding-inline: 12px; }
+  .payroll-preview-payment { gap: 7px; padding-inline: 7px; }
+  .payroll-preview-payment img { width: 30px; height: 30px; }
+  .payroll-preview-payment b { font-size: 12px; }
+  .payroll-preview-payment > .payroll-preview-check { display: none; }
+  .payroll-preview-heading > strong { font-size: 15px; }
 }
 .step-number {
   display: grid;

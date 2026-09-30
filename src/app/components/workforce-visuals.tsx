@@ -518,7 +518,7 @@ function PreviewFrame({
   );
 }
 function PreviewAvatar({
-  name = "maya-patel",
+  name = "contributor-maya",
   size = "",
 }: {
   name?: string;
@@ -538,8 +538,31 @@ function PreviewAvatar({
 export function WorkforceFeatureArt({
   kind,
 }: {
-  kind: "goals" | "people" | "progress" | "graph" | "ai" | "brief";
+  kind: "goals" | "people" | "progress" | "graph" | "ai" | "brief" | "connections";
 }) {
+  if (kind === "connections")
+    return (
+      <PreviewFrame kind={kind} title="Connected tools" description="Give your agent context from the tools your team uses.">
+        <div className="wf-screen-inset wf-tools-grid">
+          {[
+            ["slack", "Slack", "Conversations"],
+            ["github", "GitHub", "Pull requests"],
+            ["jira", "Jira", "Projects & issues"],
+            ["notion", "Notion", "Docs & decisions"],
+            ["hubspot", "HubSpot", "Customer activity"],
+            ["linear", "Linear", "Tasks & milestones"],
+          ].map(([id, name, detail]) => (
+            <div className="wf-connected-tool" key={id}>
+              <Image src={`/icons/work-tools/${id}.svg`} width={24} height={24} alt="" />
+              <div><strong>{name}</strong><span>{detail}</span></div>
+              <span className="wf-tool-check" aria-label="Connected">✓</span>
+            </div>
+          ))}
+        </div>
+        <div className="wf-agent-connector" aria-hidden="true">↓</div>
+        <div className="wf-agent-context"><span aria-hidden="true">✦</span><div><strong>Bencch Agent</strong><p>Work signals → contributions → outcomes</p></div><Status>Connected</Status></div>
+      </PreviewFrame>
+    );
   if (kind === "people")
     return (
       <PreviewFrame
@@ -610,9 +633,6 @@ export function WorkforceFeatureArt({
             <Progress value={78} />
           </div>
         </div>
-        <div className="wf-screen-green">
-          <span aria-hidden="true">✓</span> Key result achieved
-        </div>
       </PreviewFrame>
     );
   if (kind === "progress")
@@ -626,7 +646,7 @@ export function WorkforceFeatureArt({
           {[
             {
               name: "Engineering",
-              person: "maya-patel",
+              person: "contributor-maya",
               description: "8 objectives",
               value: 70,
               status: "On track",
@@ -634,7 +654,7 @@ export function WorkforceFeatureArt({
             },
             {
               name: "Sales",
-              person: "david-kim",
+              person: "contributor-david",
               description: "2 objectives",
               value: 75,
               status: "Needs attention",
@@ -642,7 +662,7 @@ export function WorkforceFeatureArt({
             },
             {
               name: "Customer Support",
-              person: "nina-brooks",
+              person: "contributor-nina",
               description: "1 objective",
               value: 96,
               status: "On track",
@@ -672,38 +692,38 @@ export function WorkforceFeatureArt({
       <PreviewFrame
         kind={kind}
         title="Connected work"
-        description="Follow the work from a shared goal to its outcome."
+        description="Trace an outcome back to the work in your connected tools."
       >
         <div className="wf-screen-inset wf-screen-graph">
           {[
             {
-              icon: "◎",
-              stage: "Goal",
+              icon: "notion",
+              stage: "Notion · Goal",
               title: "Improve employee onboarding",
               status: "On track",
             },
             {
-              icon: "F",
-              stage: "Design",
+              icon: "linear",
+              stage: "Linear · Initiative",
               title: "Onboarding template builder",
               status: "Approved",
             },
             {
-              icon: "</>",
-              stage: "Implementation",
+              icon: "github",
+              stage: "GitHub · Implementation",
               title: "Template UI & assignment APIs",
               status: "Merged",
             },
             {
-              icon: "✓",
-              stage: "Outcome",
+              icon: "slack",
+              stage: "Slack · Outcome",
               title: "Setup time: 25 min → 10 min",
               status: "Measured",
             },
           ].map((node) => (
             <div className="wf-screen-node" key={node.stage}>
               <span className="wf-screen-tool" aria-hidden="true">
-                {node.icon}
+                <Image src={`/icons/work-tools/${node.icon}.svg`} width={20} height={20} alt="" />
               </span>
               <div>
                 <span>{node.stage}</span>
@@ -720,7 +740,7 @@ export function WorkforceFeatureArt({
       <PreviewFrame
         kind={kind}
         title="Ask Bencch AI"
-        description="Get context behind progress, contributions, and blockers."
+        description="Ask your agent about the work across your connected tools."
       >
         <div className="wf-screen-inset wf-screen-chat">
           <div className="wf-screen-question">
@@ -736,10 +756,10 @@ export function WorkforceFeatureArt({
             <span>Supporting evidence</span>
             <div className="wf-screen-evidence">
               <span>
-                Implementation PR <b>↗</b>
+                GitHub · Implementation PR <b>↗</b>
               </span>
               <span>
-                Pilot outcomes <b>↗</b>
+                Slack · Pilot outcomes <b>↗</b>
               </span>
             </div>
           </div>

@@ -87,6 +87,10 @@
       "answer": "Company goals, team objectives, key results, initiatives, individual contributions, shared outcomes, and the blockers that need attention. Move from the company overview into a team, goal, or person to explore the context."
     },
     {
+      "question": "Which tools can I connect, and how does the agent use them?",
+      "answer": "Connect tools such as Slack, GitHub, Jira, Notion, HubSpot, and Linear. The agent depends on information from these tools to understand completed work, connect contributions with goals, and provide context behind progress and outcomes."
+    },
+    {
       "question": "Can I see which goals need support?",
       "answer": "Yes. The company overview highlights objectives needing support. Goals and team views show progress, status, contributors, and due dates, with filters to focus on the work that matters."
     },

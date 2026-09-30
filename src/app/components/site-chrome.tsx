@@ -56,7 +56,7 @@ export function Artwork({
 }) {
   return (
     <Image
-      src={`/assets/${assets[name]}`}
+      src={name === "brooklyn" ? "/avatars/contributor-maya.webp" : name === "martin" ? "/avatars/contributor-david.webp" : `/assets/${assets[name]}`}
       alt={alt}
       width={1000}
       height={1000}
