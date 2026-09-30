@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { WorkforceVisual } from "./components/workforce-visuals";
+import { WorkforceFeatureArt } from "./components/workforce-visuals";
 import {
   Artwork,
   GetStarted,
@@ -388,7 +388,7 @@ export default function Home() {
               </Link>
             </div>
             <div className="home-workforce-shot">
-              <WorkforceVisual name="team" />
+              <WorkforceFeatureArt kind="progress" />
               <span>Team intelligence · Demo workspace</span>
             </div>
           </article>

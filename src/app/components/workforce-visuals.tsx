@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 
 type VisualProps = { className?: string };
 function Progress({ value, tone = "green" }: { value: number; tone?: string }) {
@@ -491,245 +492,297 @@ export function WorkforceTeaser({ team = false }: { team?: boolean }) {
   );
 }
 
-/** Compact product cards, composed like the homepage's payroll UI artwork. */
+/** Native UI panels styled like the homepage reference: white cards and gray insets. */
+function PreviewFrame({
+  title,
+  description,
+  kind,
+  children,
+}: {
+  title: string;
+  description: string;
+  kind: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={`wf-art wf-screen wf-screen-${kind}`}
+      aria-label={`${title} product preview`}
+    >
+      <div className="wf-screen-heading">
+        <h4>{title}</h4>
+        <p>{description}</p>
+      </div>
+      {children}
+    </div>
+  );
+}
+function PreviewAvatar({
+  name = "maya-patel",
+  size = "",
+}: {
+  name?: string;
+  size?: string;
+}) {
+  return (
+    <Image
+      src={`/avatars/${name}.webp`}
+      width={72}
+      height={72}
+      alt=""
+      unoptimized
+      className={`wf-screen-avatar ${size}`}
+    />
+  );
+}
 export function WorkforceFeatureArt({
   kind,
 }: {
   kind: "goals" | "people" | "progress" | "graph" | "ai" | "brief";
 }) {
-  if (kind === "progress")
+  if (kind === "people")
     return (
-      <div
-        className="wf-art wf-progress-art"
-        aria-label="Illustrative team progress card"
+      <PreviewFrame
+        kind={kind}
+        title="Contribution profile"
+        description="See the people, collaboration, and impact behind the work."
       >
-        <div className="wf-ui-head">
-          <span>Engineering</span>
-          <span>Q4 2026</span>
+        <div className="wf-screen-inset">
+          <div className="wf-screen-person">
+            <PreviewAvatar size="wf-avatar-large" />
+            <div>
+              <strong>Maya Patel</strong>
+              <span>Software Engineer</span>
+            </div>
+            <Status>On track</Status>
+          </div>
+          <dl className="wf-screen-fields">
+            <div>
+              <dt>Team</dt>
+              <dd>People Experience</dd>
+            </div>
+            <div>
+              <dt>Primary goal</dt>
+              <dd>Employee Onboarding</dd>
+            </div>
+            <div className="wf-field-wide">
+              <dt>Recent contribution</dt>
+              <dd>Employee onboarding templates</dd>
+            </div>
+            <div>
+              <dt>Shared impact</dt>
+              <dd className="wf-screen-link">25 min → 10 min</dd>
+            </div>
+            <div>
+              <dt>Collaborators</dt>
+              <dd>Product, Design & QA</dd>
+            </div>
+          </dl>
         </div>
-        <span className="wf-ui-muted">Overall goal progress</span>
-        <div className="wf-progress-value">
-          70<span>%</span>
-          <Status>On track</Status>
-        </div>
-        <div className="wf-progress-bars" aria-hidden="true">
-          {[28, 44, 39, 57, 52, 68, 72, 83, 77, 92].map((height, i) => (
-            <i key={i} style={{ height: `${height}%` }} />
-          ))}
-        </div>
-        <div className="wf-chart-labels">
-          <span>Oct</span>
-          <span>Nov</span>
-          <span>Dec</span>
-        </div>
-        <div className="wf-bottom-stats">
-          <span>
-            <b>8</b> Objectives
-          </span>
-          <span>
-            <b>13</b> Initiatives
-          </span>
-        </div>
-      </div>
+      </PreviewFrame>
     );
   if (kind === "goals")
     return (
-      <div className="wf-art-stack">
-        <div
-          className="wf-art wf-goal-art"
-          aria-label="Illustrative goal and key result card"
-        >
-          <div className="wf-ui-head">
-            <span>Team goal</span>
-            <Status>On track</Status>
-          </div>
-          <span className="wf-target-icon" aria-hidden="true">
-            ◎
-          </span>
-          <h4>
-            Improve employee
-            <br />
-            onboarding
-          </h4>
-          <p>People Experience · Q4 2026</p>
-          <div className="wf-goal-value">
-            <span>Goal progress</span>
-            <strong>
-              78<small>%</small>
-            </strong>
-          </div>
-          <Progress value={78} />
-          <div className="wf-goal-owners">
-            <People />
-            <span>4 contributors</span>
-          </div>
-        </div>
-        <div className="wf-floating-result">
-          <span className="wf-result-check" aria-hidden="true">
-            ✓
-          </span>
-          <div>
-            <strong>Key result achieved</strong>
-            <span>Onboarding setup: 25 min → 10 min</span>
-          </div>
-        </div>
-      </div>
-    );
-  if (kind === "people")
-    return (
-      <div className="wf-art-stack">
-        <div
-          className="wf-art wf-person-art"
-          aria-label="Illustrative contribution profile"
-        >
-          <div className="wf-profile">
-            <span className="wi-person-avatar">MP</span>
-            <h4>Maya Patel</h4>
-            <p>Software Engineer</p>
-            <span>People Experience</span>
-          </div>
-          <div className="wf-profile-detail">
-            <span>Recent contribution</span>
-            <strong>Employee onboarding templates</strong>
-            <p>
-              Template builder UI and task-assignment APIs, delivered with
-              Product, Design, and QA.
-            </p>
-          </div>
-          <div className="wf-profile-footer">
-            <People initials={["MP", "NB", "DK"]} />
-            <span>Built together</span>
-          </div>
-        </div>
-        <div className="wf-floating-impact">
-          <span>Shared impact</span>
-          <strong>
-            60<span>%</span>
-          </strong>
-          <p>less onboarding setup time</p>
-        </div>
-      </div>
-    );
-  if (kind === "graph")
-    return (
-      <div
-        className="wf-art wf-connected-art"
-        aria-label="Illustrative connected work from goal through delivery to outcome"
+      <PreviewFrame
+        kind={kind}
+        title="Team goals"
+        description="Align your team around measurable results."
       >
-        <div className="wf-ui-head">
-          <span>Connected work</span>
-          <span>6 records</span>
+        <div className="wf-screen-inset">
+          <div className="wf-screen-field">
+            <span>Goal owner</span>
+            <div className="wf-screen-input">
+              <PreviewAvatar />
+              <strong>Maya Patel</strong>
+              <span aria-hidden="true">⌄</span>
+            </div>
+          </div>
+          <div className="wf-screen-field">
+            <span>Objective</span>
+            <div className="wf-screen-input">Improve employee onboarding</div>
+          </div>
+          <div className="wf-screen-field">
+            <span>Progress</span>
+            <div className="wf-screen-progress">
+              <strong>78%</strong>
+              <Status>On track</Status>
+            </div>
+            <Progress value={78} />
+          </div>
         </div>
-        <h4>
-          One feature.
-          <br />A shared outcome.
-        </h4>
-        <div className="wf-connected-path">
+        <div className="wf-screen-green">
+          <span aria-hidden="true">✓</span> Key result achieved
+        </div>
+      </PreviewFrame>
+    );
+  if (kind === "progress")
+    return (
+      <PreviewFrame
+        kind={kind}
+        title="Team intelligence"
+        description="Track team progress and see where support is needed."
+      >
+        <div className="wf-screen-inset wf-screen-list">
           {[
-            { icon: "◎", stage: "Goal", title: "Improve onboarding" },
-            { icon: "F", stage: "Design", title: "Template builder" },
-            { icon: "</>", stage: "Implementation", title: "Build & review" },
-            { icon: "✓", stage: "Outcome", title: "25 min → 10 min" },
-          ].map((node, i) => (
-            <div
-              key={node.stage}
-              className={`wf-connected-node wf-connected-node-${i}`}
-            >
-              <span>{node.icon}</span>
-              <div>
-                <small>{node.stage}</small>
-                <strong>{node.title}</strong>
+            {
+              name: "Engineering",
+              person: "maya-patel",
+              description: "8 objectives",
+              value: 70,
+              status: "On track",
+              tone: "green",
+            },
+            {
+              name: "Sales",
+              person: "david-kim",
+              description: "2 objectives",
+              value: 75,
+              status: "Needs attention",
+              tone: "amber",
+            },
+            {
+              name: "Customer Support",
+              person: "nina-brooks",
+              description: "1 objective",
+              value: 96,
+              status: "On track",
+              tone: "green",
+            },
+          ].map((team) => (
+            <div className="wf-screen-team" key={team.name}>
+              <div className="wf-screen-team-title">
+                <PreviewAvatar name={team.person} />
+                <div>
+                  <strong>{team.name}</strong>
+                  <span>{team.description}</span>
+                </div>
+                <Status tone={team.tone}>{team.status}</Status>
               </div>
-              <span aria-hidden="true">↗</span>
+              <div className="wf-screen-team-progress">
+                <Progress value={team.value} />
+                <strong>{team.value}%</strong>
+              </div>
             </div>
           ))}
         </div>
-        <div className="wf-connected-footer">
-          <People initials={["MP", "NB", "DK"]} />
-          <span>Product · Design · Engineering</span>
+      </PreviewFrame>
+    );
+  if (kind === "graph")
+    return (
+      <PreviewFrame
+        kind={kind}
+        title="Connected work"
+        description="Follow the work from a shared goal to its outcome."
+      >
+        <div className="wf-screen-inset wf-screen-graph">
+          {[
+            {
+              icon: "◎",
+              stage: "Goal",
+              title: "Improve employee onboarding",
+              status: "On track",
+            },
+            {
+              icon: "F",
+              stage: "Design",
+              title: "Onboarding template builder",
+              status: "Approved",
+            },
+            {
+              icon: "</>",
+              stage: "Implementation",
+              title: "Template UI & assignment APIs",
+              status: "Merged",
+            },
+            {
+              icon: "✓",
+              stage: "Outcome",
+              title: "Setup time: 25 min → 10 min",
+              status: "Measured",
+            },
+          ].map((node) => (
+            <div className="wf-screen-node" key={node.stage}>
+              <span className="wf-screen-tool" aria-hidden="true">
+                {node.icon}
+              </span>
+              <div>
+                <span>{node.stage}</span>
+                <strong>{node.title}</strong>
+              </div>
+              <Status>{node.status}</Status>
+            </div>
+          ))}
         </div>
-      </div>
+      </PreviewFrame>
     );
   if (kind === "ai")
     return (
-      <div
-        className="wf-art wf-ai-art"
-        aria-label="Illustrative AI brief with evidence"
+      <PreviewFrame
+        kind={kind}
+        title="Ask Bencch AI"
+        description="Get context behind progress, contributions, and blockers."
       >
-        <div className="wf-ui-head">
-          <span>✦ Ask Bencch AI</span>
-          <span>Team insights</span>
-        </div>
-        <div className="wf-ai-question">What changed this week?</div>
-        <div className="wf-ai-response">
-          <span>✦ Here’s the context</span>
-          <p>
-            The team shipped onboarding templates, bringing setup time from{" "}
-            <strong>25 to 10 minutes</strong> across 12 pilot teams.
-          </p>
-          <div className="wf-ai-evidence">
+        <div className="wf-screen-inset wf-screen-chat">
+          <div className="wf-screen-question">
+            <PreviewAvatar />
+            <p>What changed this week?</p>
+          </div>
+          <div className="wf-screen-answer">
+            <strong>✦ Team brief</strong>
+            <p>
+              The team shipped onboarding templates, reducing setup time from{" "}
+              <b>25 to 10 minutes</b> across 12 pilot teams.
+            </p>
             <span>Supporting evidence</span>
-            <span>
-              Implementation PR <b>↗</b>
-            </span>
-            <span>
-              Pilot outcomes <b>↗</b>
-            </span>
+            <div className="wf-screen-evidence">
+              <span>
+                Implementation PR <b>↗</b>
+              </span>
+              <span>
+                Pilot outcomes <b>↗</b>
+              </span>
+            </div>
           </div>
         </div>
-        <div className="wf-ai-prompt">
+        <div className="wf-screen-compose" aria-hidden="true">
           <span>Ask about your team…</span>
-          <span aria-hidden="true">↑</span>
+          <span>↑</span>
         </div>
-      </div>
+      </PreviewFrame>
     );
   return (
-    <div
-      className="wf-art wf-brief-art"
-      aria-label="Illustrative company brief"
+    <PreviewFrame
+      kind={kind}
+      title="Company intelligence"
+      description="See company goals, team progress, and shared outcomes."
     >
-      <div className="wf-ui-head">
-        <span>✦ Company brief</span>
-        <span>Q4 2026</span>
-      </div>
-      <h4>
-        Everyone’s progress.
-        <br />
-        One clear view.
-      </h4>
-      <div className="wf-brief-metrics">
-        <div>
-          <strong>3</strong>
-          <span>Teams</span>
-        </div>
-        <div>
-          <strong>11</strong>
-          <span>Objectives</span>
-        </div>
-        <div>
-          <strong>
-            73<span>%</span>
-          </strong>
-          <span>Progress</span>
-        </div>
-      </div>
-      <div className="wf-brief-teams">
-        {[
-          { name: "Engineering", value: 70 },
-          { name: "Sales", value: 75 },
-          { name: "Customer Support", value: 96 },
-        ].map((t) => (
-          <div key={t.name}>
-            <span>{t.name}</span>
-            <strong>{t.value}%</strong>
-            <Progress value={t.value} />
+      <div className="wf-screen-inset">
+        <div className="wf-screen-metrics">
+          <div>
+            <span>Teams</span>
+            <strong>3</strong>
           </div>
-        ))}
+          <div>
+            <span>Objectives</span>
+            <strong>11</strong>
+          </div>
+          <div>
+            <span>Progress</span>
+            <strong>73%</strong>
+          </div>
+        </div>
+        <div className="wf-screen-company-brief">
+          <strong>✦ Company brief</strong>
+          <p>
+            Engineering shipped onboarding templates. Sales advanced the
+            pipeline. Support improved customer outcomes.
+          </p>
+        </div>
+        <div className="wf-screen-company-footer">
+          <span>Objectives needing support</span>
+          <strong>4</strong>
+        </div>
       </div>
-      <div className="wf-brief-note">
-        <span aria-hidden="true">✦</span>Goals, contributions, and shared
-        outcomes.
-      </div>
-    </div>
+    </PreviewFrame>
   );
 }
