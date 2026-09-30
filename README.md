@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bencch homepage
 
-## Getting Started
+A responsive Next.js App Router recreation of https://diverse-favorites-791671.framer.app/.
 
-First, run the development server:
+## Development
 
-```bash
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validation and production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint
+npm run build
+npm start
+```
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/page.tsx`: homepage sections, navigation menus, workflow accordion, and testimonial carousel.
+- `src/app/globals.css`: desktop, tablet, mobile, and reduced-motion styles.
+- `src/app/layout.tsx`: site metadata and root layout.
+- `public/assets/`: original reference artwork, logos, and photographs.
+- `public/fonts/`: locally hosted Inter and Inter Display fonts from the reference.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Only the homepage is recreated. Navigation to other pages points to the original Framer site; login points to the reference dashboard. Get Started links consistently lead to the reference’s get-started page rather than its template purchase link. Payroll cards are presentation images, as in the reference, not live payroll forms.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Original source assets and homepage copy are retained for fidelity. The Framer editor and promotional overlays are excluded.
 
-## Deploy on Vercel
+## Optional Sites preview
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`npm run build:sites` produces a Next.js static export and packages it into a standalone Cloudflare Worker in `dist/server/index.js`. The normal `npm run build` and `npm start` workflow remains available. Re-run the regular build before using `npm start` after a static export. `.openai/hosting.json` identifies the private Sites preview.
