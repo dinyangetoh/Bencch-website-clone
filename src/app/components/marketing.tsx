@@ -3,7 +3,8 @@ import Link from "next/link";
 import reference from "../data/reference.json";
 import faqs from "../data/faqs.json";
 import { Artwork, GetStarted } from "./site-chrome";
-import { CostAccordion } from "./page-interactions";
+import { WorkforceShowcase } from "./workforce-showcase";
+import { WorkforceVisual } from "./workforce-visuals";
 export type MarketingRoute = keyof typeof reference;
 export function Picture({
   file,
@@ -348,50 +349,184 @@ export function EorPage() {
   );
 }
 export function IntelligencePage() {
-  const text = reference["product-workforce-intelligence"];
   return (
     <>
-      <section className="center-hero intelligence-hero container">
-        <div className="intelligence-dashboard" data-reveal="up">
-          <Picture
-            file="gCQkjm7d49xmSC6MqUEHzUeEkc.webp"
-            alt="Workforce intelligence dashboard"
-            eager
-          />
+      <section className="workforce-hero container">
+        <p className="workforce-eyebrow" data-reveal="up">
+          <span /> Workforce Intelligence
+        </p>
+        <h1 data-reveal="headline">
+          See the work.
+          <br />
+          Understand the impact.
+        </h1>
+        <p
+          className="workforce-hero-description"
+          data-reveal="up"
+          data-delay="100"
+        >
+          Connect company goals, team progress, and individual contributions.
+          Know what’s moving forward, what needs support, and the work behind
+          every outcome.
+        </p>
+        <div className="workforce-hero-actions">
+          <DemoButton label="Book a Demo" />
+          <Link href="#product-tour" className="workforce-tour-link">
+            Explore the product <span aria-hidden="true">↓</span>
+          </Link>
         </div>
-        <h1 data-reveal="headline">{text[0].text}</h1>
-        <p>{text[1].text}</p>
-        <GetStarted arrow />
-      </section>
-      <BrandStrip />
-      <FeatureRow
-        title={text[4].text}
-        description={text[5].text}
-        bullets={text.slice(6, 9).map((t) => t.text)}
-        image="L2Nl0R7aV8t32eXePHGMWT0VV1Y.webp"
-        yellow
-      />
-      <section className="feature-row">
-        <div className="container feature-row-inner feature-reverse">
-          <div data-reveal="right">
-            <h2>Know your true costs</h2>
-            <CostAccordion />
-          </div>
-          <div className="feature-picture" data-reveal="left">
-            <Picture file="V4zbS0hjQ5T9Ab6pJ55D0EP1w.webp" />
-          </div>
+        <div className="workforce-promise">
+          <span>Company → Teams → Goals → Contributions → Outcomes</span>
         </div>
       </section>
-      <FeatureRow
-        title="Your workforce, at a glance"
-        description="New hires, onboarding status, contract renewals, and role changes all surfaced in one live feed."
-        bullets={[
-          "Track active onboarding steps in real time.",
-          "Profile, ID, bank details, tax docs, each stage clearly marked.",
-          "Every role change logged and timestamped.",
-        ]}
-        image="x5HrUbXkpUnRfDPorKSixnTZSM.webp"
-      />
+      <WorkforceShowcase />
+      <section
+        className="workforce-benefits container"
+        aria-label="Workforce Intelligence capabilities"
+      >
+        {[
+          {
+            number: "01",
+            title: "See the whole company",
+            text: "One overview of team progress, shared priorities, and objectives that need leadership attention.",
+          },
+          {
+            number: "02",
+            title: "Understand what changed",
+            text: "Team briefs, recent outcomes, and contribution stories put progress into context.",
+          },
+          {
+            number: "03",
+            title: "Follow the evidence",
+            text: "Explore the records behind an insight and the dependencies affecting an outcome.",
+          },
+        ].map((item) => (
+          <article key={item.number} data-reveal="up">
+            <span>{item.number}</span>
+            <h2>{item.title}</h2>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </section>
+      <section className="workforce-feature container" id="goals">
+        <div className="workforce-feature-copy" data-reveal="left">
+          <p className="eyebrow">Goals & key results</p>
+          <h2>Keep every team aligned with what matters.</h2>
+          <p>
+            Bring objectives, measurable results, owners, and contributors
+            together. See which goals are on track and where a little support
+            can make a difference.
+          </p>
+          <ul className="feature-checks">
+            <li>
+              <span>✓</span>Company-wide goals with team and status filters
+            </li>
+            <li>
+              <span>✓</span>Progress, priorities, and due dates at a glance
+            </li>
+            <li>
+              <span>✓</span>Key results and the people moving them forward
+            </li>
+          </ul>
+          <DemoButton />
+        </div>
+        <figure className="workforce-feature-shot" data-reveal="right">
+          <WorkforceVisual name="goals" />
+          <figcaption>Goals workspace · Demo data</figcaption>
+        </figure>
+      </section>
+      <section className="workforce-graph-section" id="work-graph">
+        <div className="container">
+          <div className="section-heading" data-reveal="up">
+            <p className="eyebrow">Connected work</p>
+            <h2>The story behind every outcome.</h2>
+            <p>
+              A feature is more than a finished task. Follow the relationships
+              between a customer need, a design, an implementation, and the
+              result your team delivered.
+            </p>
+          </div>
+          <figure className="workforce-graph-shot" data-reveal="up">
+            <WorkforceVisual name="graph" />
+            <figcaption>
+              Work graph with illustrative records from the Bencch demo
+              workspace.
+            </figcaption>
+          </figure>
+          <div className="workforce-graph-notes">
+            <p>
+              <strong>Trace the journey</strong>See how work connects across
+              teams and tools.
+            </p>
+            <p>
+              <strong>Inspect the evidence</strong>Open the supporting records
+              behind a contribution.
+            </p>
+            <p>
+              <strong>Recognize shared impact</strong>Understand the
+              collaboration that made it happen.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        className="workforce-feature workforce-feature-reverse container"
+        id="contributions"
+      >
+        <div className="workforce-feature-copy" data-reveal="right">
+          <p className="eyebrow">People & contributions</p>
+          <h2>Give good work the context it deserves.</h2>
+          <p>
+            Understand what someone contributed, who they collaborated with, and
+            how that work supported a shared goal.
+          </p>
+          <ul className="feature-checks">
+            <li>
+              <span>✓</span>Contribution summaries grounded in work
+            </li>
+            <li>
+              <span>✓</span>Current focus, goals, and collaboration in one view
+            </li>
+            <li>
+              <span>✓</span>Team dependencies and blockers with context
+            </li>
+          </ul>
+          <p className="workforce-principle">
+            Built around contributions and shared outcomes. No employee
+            rankings.
+          </p>
+        </div>
+        <figure className="workforce-feature-shot" data-reveal="left">
+          <WorkforceVisual name="person" />
+          <figcaption>Person intelligence · Demo data</figcaption>
+        </figure>
+      </section>
+      <section className="workforce-ai container" id="ask-ai">
+        <div data-reveal="left">
+          <p className="eyebrow">Ask AI</p>
+          <h2>
+            Start with a question.
+            <br />
+            Get the context.
+          </h2>
+          <p>
+            Explore what changed, which goals need attention, and what’s
+            blocking the team. Follow an answer back to the work behind it.
+          </p>
+          <div className="workforce-questions">
+            <span>“What changed this week?”</span>
+            <span>“Which goals are at risk?”</span>
+            <span>“How did Maya deliver onboarding templates?”</span>
+          </div>
+          <DemoButton label="See it in a Demo" />
+          <p className="workforce-demo-note">
+            Preview shown with sample responses and illustrative source records.
+          </p>
+        </div>
+        <figure data-reveal="right">
+          <WorkforceVisual name="copilot" />
+        </figure>
+      </section>
       <FAQs route="product-workforce-intelligence" />
       <PageCTA />
     </>

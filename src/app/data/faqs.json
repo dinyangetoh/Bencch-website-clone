@@ -83,28 +83,28 @@
   ],
   "product-workforce-intelligence": [
     {
-      "question": "What data does the dashboard pull from?",
-      "answer": "Everything pulls from your existing Bencch payroll data, compensation, headcount, tax filings, onboarding, and payment history. The moment you process payroll, your intelligence dashboard is live."
+      "question": "What does Workforce Intelligence bring together?",
+      "answer": "Company goals, team objectives, key results, initiatives, individual contributions, shared outcomes, and the blockers that need attention. Move from the company overview into a team, goal, or person to explore the context."
     },
     {
-      "question": "How does the AI insights work?",
-      "answer": "Bencch AI reads your payroll and workforce data continuously, flagging anomalies, surfacing trends, and delivering recommendations right where you need them."
+      "question": "Can I see which goals need support?",
+      "answer": "Yes. The company overview highlights objectives needing support. Goals and team views show progress, status, contributors, and due dates, with filters to focus on the work that matters."
     },
     {
-      "question": "Can I customise what the dashboard shows?",
-      "answer": "The default view surfaces your most critical data first, from total cost, headcount trends, compliance status, and recent activity. Drill into any module, filter by team, country, or worker type, and export reports as needed."
+      "question": "What is the work graph?",
+      "answer": "The work graph connects a goal with the discovery, design, implementation, and delivery behind an outcome. Select a record to inspect its supporting evidence and understand how teams worked together."
     },
     {
-      "question": "Can I export reports from the dashboard?",
-      "answer": "Yes. Any dashboard view can be exported as a clean report ready to share with your board, CFO, or accountant. Reports reflect live data at the point of export."
+      "question": "Does it rank employees?",
+      "answer": "No. Person intelligence focuses on contributions, collaboration, current goals, and shared outcomes. The demo explicitly distinguishes contribution summaries from individual performance scores."
     },
     {
-      "question": "Who on my team can access the dashboard?",
-      "answer": "Access is role-based. You control who sees what. Permissions are set per user, so sensitive payroll data stays with the people who need it."
+      "question": "What can I ask the AI assistant?",
+      "answer": "The demo includes questions about weekly changes, goals at risk, blockers, and contribution stories. Responses link to supporting sample records so you can explore the work behind the answer."
     },
     {
-      "question": "Is Workforce Intelligence included in my plan or is it a separate add-on?",
-      "answer": "If you're running payroll on Bencch, the dashboard is already available."
+      "question": "What do these product previews represent?",
+      "answer": "These previews illustrate the goals, work graph, contributions, and AI experiences in the Bencch Workforce Intelligence app. The numbers, people, source records, and responses are illustrative demo data."
     }
   ],
   "startups": [

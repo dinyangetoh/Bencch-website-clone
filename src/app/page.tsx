@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { WorkforceVisual } from "./components/workforce-visuals";
 import {
   Artwork,
   GetStarted,
@@ -372,13 +373,24 @@ export default function Home() {
               </p>
               <h3>Workforce Intelligence</h3>
               <p>
-                Real-time dashboards that answer the questions your CFO keeps
-                asking. Total cost by team, by country, by role, headcount
-                trends, all of it without exporting a single CSV.
+                Connect company goals, team progress, and individual
+                contributions. See what’s moving forward, where support is
+                needed, and the evidence behind every shared outcome.
               </p>
-              <GetStarted variant="button-dark" arrow />
+              <Link
+                href="/product-workforce-intelligence"
+                className="button button-dark"
+              >
+                Explore Workforce Intelligence{" "}
+                <span className="arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
             </div>
-            <Metrics intelligence />
+            <div className="home-workforce-shot">
+              <WorkforceVisual name="team" />
+              <span>Team intelligence · Demo workspace</span>
+            </div>
           </article>
         </section>
         <Workflow />

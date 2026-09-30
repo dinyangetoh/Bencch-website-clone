@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { WorkforceTeaser } from "./workforce-visuals";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 const reference = "https://diverse-favorites-791671.framer.app";
@@ -97,10 +98,141 @@ const audienceLinks = [
   ["Talent Outsourcing Firms", "talent"],
 ];
 
+type MegaLink = { title: string; href: string; description?: string };
+const megaMenus: {
+  label: string;
+  id: string;
+  heading: string;
+  links: MegaLink[];
+  explore: MegaLink[];
+  feature: string;
+  image: string;
+  href: string;
+}[] = [
+  {
+    label: "Products",
+    id: "products",
+    heading: "The Bencch platform",
+    links: [
+      {
+        title: "Global Payroll",
+        href: "/product-global-payroll",
+        description: "Pay your team, wherever they work.",
+      },
+      {
+        title: "Employer of Record",
+        href: "/product-eor",
+        description: "Payroll and statutory compliance, together.",
+      },
+      {
+        title: "Workforce Intelligence",
+        href: "/product-workforce-intelligence",
+        description: "Connect goals, contributions, and outcomes.",
+      },
+    ],
+    explore: [
+      {
+        title: "Company overview",
+        href: "/product-workforce-intelligence#product-tour",
+      },
+      {
+        title: "Goals & key results",
+        href: "/product-workforce-intelligence#goals",
+      },
+      {
+        title: "Connected work graph",
+        href: "/product-workforce-intelligence#work-graph",
+      },
+      {
+        title: "People & contributions",
+        href: "/product-workforce-intelligence#contributions",
+      },
+      { title: "Ask AI", href: "/product-workforce-intelligence#ask-ai" },
+      { title: "Pricing", href: "/pricing" },
+    ],
+    feature: "See the work. Understand the impact.",
+    image: "",
+    href: "/product-workforce-intelligence",
+  },
+  {
+    label: "Who we serve",
+    id: "audience",
+    heading: "Built for your team",
+    links: [
+      {
+        title: "Startups & Growing Teams",
+        href: "/startups",
+        description: "Payroll that keeps up with your growth.",
+      },
+      {
+        title: "Tech Consulting",
+        href: "/consulting",
+        description: "One workflow for your distributed team.",
+      },
+      {
+        title: "Talent Outsourcing Firms",
+        href: "/talent",
+        description: "Support every client and deployment.",
+      },
+    ],
+    explore: [
+      { title: "Global payments", href: "/product-global-payroll" },
+      { title: "Local payroll", href: "/product-eor" },
+      {
+        title: "Team intelligence",
+        href: "/product-workforce-intelligence#product-tour",
+      },
+      { title: "Shared goals", href: "/product-workforce-intelligence#goals" },
+      { title: "Compare plans", href: "/pricing" },
+      { title: "Talk to our team", href: "/contact-02" },
+    ],
+    feature: "Bring every team’s progress into view.",
+    image: "",
+    href: "/product-workforce-intelligence",
+  },
+  {
+    label: "Resources",
+    id: "resources",
+    heading: "Using Bencch",
+    links: [
+      { title: "Book a demo", href: "/get-started" },
+      { title: "Contact our team", href: "/contact-02" },
+      { title: "Resources", href: destination("contact-01") },
+    ],
+    explore: [
+      { title: "Blog & news", href: "/blog" },
+      {
+        title: "Workforce Intelligence",
+        href: "/product-workforce-intelligence",
+      },
+      { title: "About Bencch", href: destination("about") },
+      { title: "Pricing", href: "/pricing" },
+      { title: "Privacy policy", href: "/privacy" },
+      { title: "Terms of service", href: "/terms" },
+    ],
+    feature: "Employee engagement strategies that actually work",
+    image: "/assets/3pvVOMQX9SUw3DObIkN8l8dNg.webp",
+    href: "/blog/employee-engagement-strategies-that-actually-work",
+  },
+];
+
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdown, setDropdown] = useState<string | null>(null);
   const header = useRef<HTMLElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  function cancelClose() {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  }
+  function scheduleClose() {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setDropdown(null), 160);
+  }
+  function closeMenus() {
+    cancelClose();
+    setDropdown(null);
+    setMobileOpen(false);
+  }
   useEffect(() => {
     function dismiss(event: PointerEvent) {
       if (!header.current?.contains(event.target as Node)) {
@@ -110,8 +242,18 @@ export function Header() {
     }
     function escape(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        const trigger = header.current?.querySelector<HTMLButtonElement>(
+          '.nav-trigger[aria-expanded="true"]',
+        );
+        if (closeTimer.current) clearTimeout(closeTimer.current);
         setDropdown(null);
-        setMobileOpen(false);
+        if (trigger) trigger.focus();
+        else {
+          setMobileOpen(false);
+          header.current
+            ?.querySelector<HTMLButtonElement>(".menu-toggle")
+            ?.focus();
+        }
       }
     }
     document.addEventListener("pointerdown", dismiss);
@@ -119,12 +261,127 @@ export function Header() {
     return () => {
       document.removeEventListener("pointerdown", dismiss);
       document.removeEventListener("keydown", escape);
+      if (closeTimer.current) clearTimeout(closeTimer.current);
     };
   }, []);
+  function menu(item: (typeof megaMenus)[number]) {
+    return (
+      <div
+        className="nav-dropdown mega-dropdown"
+        key={item.id}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") {
+            cancelClose();
+            setDropdown(item.id);
+          }
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === "mouse") scheduleClose();
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node))
+            setDropdown((current) => (current === item.id ? null : current));
+        }}
+      >
+        <button
+          className="nav-trigger"
+          id={`${item.id}-trigger`}
+          aria-expanded={dropdown === item.id}
+          aria-controls={`${item.id}-menu`}
+          onClick={() => {
+            cancelClose();
+            setDropdown(dropdown === item.id ? null : item.id);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowDown") {
+              event.preventDefault();
+              cancelClose();
+              setDropdown(item.id);
+              requestAnimationFrame(() =>
+                header.current
+                  ?.querySelector<HTMLAnchorElement>(`#${item.id}-menu a`)
+                  ?.focus(),
+              );
+            }
+          }}
+        >
+          {item.label}
+          <span className="chevron" aria-hidden="true" />
+        </button>
+        <div
+          className="mega-menu-wrap"
+          hidden={dropdown !== item.id}
+          id={`${item.id}-menu`}
+          aria-labelledby={`${item.id}-trigger`}
+        >
+          <div className="mega-menu">
+            <div className="mega-primary">
+              <h2>{item.heading}</h2>
+              <div>
+                {item.links.map((link) => (
+                  <Link href={link.href} key={link.title} onClick={closeMenus}>
+                    <span>{link.title}</span>
+                    {link.description && <small>{link.description}</small>}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <div className="mega-explore">
+              <h2>Explore</h2>
+              <div>
+                {item.explore.map((link) => (
+                  <Link href={link.href} key={link.title} onClick={closeMenus}>
+                    {link.title}
+                    <span aria-hidden="true">↗</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <Link
+              href={item.href}
+              className="mega-feature"
+              onClick={closeMenus}
+            >
+              <div
+                className={`mega-feature-image ${item.id === "resources" ? "mega-editorial-image" : ""}`}
+              >
+                {item.id === "resources" ? (
+                  <Image
+                    src={item.image}
+                    alt=""
+                    width={650}
+                    height={400}
+                    unoptimized
+                  />
+                ) : (
+                  <WorkforceTeaser team={item.id === "audience"} />
+                )}
+
+                <span>
+                  {item.id === "resources"
+                    ? "From the blog"
+                    : "Workforce Intelligence"}
+                </span>
+              </div>
+              <div>
+                <strong>{item.feature}</strong>
+                <span aria-hidden="true">→</span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <header className="site-header" ref={header}>
       <div className="navigation">
-        <Link className="brand" href="/" aria-label="Bencch home">
+        <Link
+          className="brand"
+          href="/"
+          aria-label="Bencch home"
+          onClick={closeMenus}
+        >
           <Artwork name="logo" alt="Bencch" eager />
         </Link>
         <button
@@ -132,7 +389,10 @@ export function Header() {
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-controls="main-navigation"
           aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen(!mobileOpen)}
+          onClick={() => {
+            setMobileOpen(!mobileOpen);
+            setDropdown(null);
+          }}
         >
           <span />
           <span />
@@ -143,42 +403,19 @@ export function Header() {
           className={mobileOpen ? "nav-links is-open" : "nav-links"}
           aria-label="Main navigation"
         >
-          {[
-            ["Products", productLinks],
-            ["Who we serve", audienceLinks],
-          ].map(([label, links]) => (
-            <div className="nav-dropdown" key={label as string}>
-              <button
-                className="nav-trigger"
-                aria-expanded={dropdown === label}
-                aria-controls={
-                  label === "Products" ? "products-menu" : "audience-menu"
-                }
-                onClick={() =>
-                  setDropdown(dropdown === label ? null : (label as string))
-                }
-              >
-                {label as string}
-                <span className="chevron" aria-hidden="true" />
-              </button>
-              <div
-                className="dropdown-panel"
-                id={label === "Products" ? "products-menu" : "audience-menu"}
-                hidden={dropdown !== label}
-              >
-                {(links as string[][]).map(([text, path]) => (
-                  <Link key={path} href={destination(path)}>
-                    {text}
-                    <span aria-hidden="true">↗</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
-          <Link href={destination("pricing")}>Pricing</Link>
-          <Link href={destination("about")}>About</Link>
-          <Link href={destination("contact-01")}>Resources</Link>
-          <div className="nav-actions">
+          {menu(megaMenus[0])}
+          {menu(megaMenus[1])}
+          <Link href="/pricing" onPointerEnter={() => setDropdown(null)}>
+            Pricing
+          </Link>
+          <Link
+            href={destination("about")}
+            onPointerEnter={() => setDropdown(null)}
+          >
+            About
+          </Link>
+          {menu(megaMenus[2])}
+          <div className="nav-actions" onPointerEnter={() => setDropdown(null)}>
             <Link
               className="button button-outline"
               href="https://bencch-dashboard.collectwire-dev.com/"
