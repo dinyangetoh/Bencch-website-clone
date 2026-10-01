@@ -3017,3 +3017,60 @@
   line-height: 20px;
   letter-spacing: 0;
 }
+
+/* A full-width view keeps contributions and their objective readable together. */
+.wf-home-layout .wf-connected-feature { display: block; background: #eaf5e2; color: #20291b; padding: 48px 36px 32px; }
+.wf-connected-feature .wide-feature-copy { max-width: 690px; }
+.wf-connected-feature .button-brown { background: #284a1b; }
+.team-goal-map { margin-top: 38px; color: #20271c; }
+.team-goal-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; font-size: 12px; color: #65745c; }
+.team-goal-toolbar > span > span { margin: 0 8px; }
+.team-goal-toolbar button { display: flex; align-items: center; gap: 8px; border: 1px solid #d0dfc5; background: #f7fbf3; border-radius: 20px; padding: 8px 12px; font: inherit; color: #526448; cursor: pointer; }
+.team-goal-toolbar button:focus-visible { outline: 2px solid #2b6b41; outline-offset: 3px; }
+.team-goal-lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.team-objective-frame { padding: 10px; border-radius: 30px; background: #f4f5f3; }
+.team-objective-card { padding: 20px; height: 146px; display: flex; flex-direction: column; border: 0; background: white; border-radius: 20px; box-shadow: none; }
+.team-objective-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: #60695c; }
+.team-objective-meta > span:first-child { padding: 4px 7px; border-radius: 7px; background: #effbe8; color: #148451; font: 600 10px/14px "Inter Display", Inter, Arial, sans-serif; letter-spacing: .1px; }
+.team-objective-card h4 { margin-top: 10px; font: 700 14px/20px "Inter Display", Inter, Arial, sans-serif; letter-spacing: 0; }
+.team-objective-progress { margin-top: auto; display: flex; align-items: center; gap: 14px; }
+.team-objective-progress > span { flex: 1; height: 6px; background: #e2e7dd; border-radius: 10px; overflow: hidden; }
+.team-objective-progress i { height: 100%; display: block; background: #88bb6e; border-radius: inherit; transform-origin: left; animation: team-goal-fill 9s ease-in-out infinite; animation-delay: var(--lane-delay); }
+.team-objective-progress > strong { font: 700 16px/22px "Inter Display", Inter, Arial, sans-serif; }
+.team-goal-connections { display: block; width: 100%; height: 112px; overflow: visible; }
+.team-goal-connections path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.team-goal-line { stroke: #9bc8a8; stroke-width: 1.5; stroke-dasharray: 1; animation: team-goal-connect 9s ease infinite; animation-delay: var(--lane-delay); }
+.team-goal-signal { stroke: #138956; stroke-width: 3; stroke-dasharray: .07 .93; animation: team-goal-flow 9s linear infinite; animation-delay: var(--lane-delay); }
+.team-goal-contributors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.team-goal-person { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.team-goal-avatar { width: 54px; height: 54px; border: 3px solid white; box-shadow: 0 6px 16px #2d582319; animation: team-goal-person 9s ease infinite; animation-delay: var(--lane-delay); }
+.team-goal-person > strong { font-size: 12px; font-weight: 500; margin-top: 9px; }
+.team-goal-work { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 10px; color: #66765b; line-height: 15px; margin-top: 5px; }
+.team-goal-work img { flex-shrink: 0; width: 12px; height: 12px; }
+.team-goal-map .team-goal-caption { font-size: 12px; line-height: 1.6; text-align: center; margin-top: 28px; color: #64785a; }
+.team-goal-caption > span { display: block; font-size: 10px; margin-top: 3px; color: #7b8972; }
+.team-goal-map[data-playing="false"] * { animation-play-state: paused; }
+@keyframes team-goal-connect { 0%, 8% { stroke-dashoffset: 1; opacity: .3; } 28%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: .3; } }
+@keyframes team-goal-flow { 0%, 25% { stroke-dashoffset: .07; opacity: 0; } 30% { opacity: 1; } 65% { stroke-dashoffset: -1; opacity: 1; } 68%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes team-goal-fill { 0%, 30% { transform: scaleX(0); } 68%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes team-goal-person { 0%, 8%, 45%, 100% { transform: scale(1); } 20%, 30% { transform: scale(1.07); } }
+@media (max-width: 999px) and (min-width: 768px) {
+  .team-goal-lanes { gap: 14px; }
+  .team-objective-card { padding: 14px; height: 160px; }
+  .team-objective-meta { flex-wrap: wrap; }
+  .team-goal-work { flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  .wf-home-layout .wf-connected-feature { padding: 32px 24px; }
+  .team-goal-lanes { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .team-goal-toolbar { align-items: flex-start; font-size: 10px; }
+  .team-goal-toolbar button { flex-shrink: 0; padding: 7px 9px; }
+  .team-goal-toolbar > span > span { margin: 0 3px; }
+  .team-goal-connections { height: 74px; }
+  .team-objective-card { height: 146px; padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-goal-map * { animation: none !important; }
+  .team-goal-signal, .team-goal-toolbar button { display: none; }
+}
+

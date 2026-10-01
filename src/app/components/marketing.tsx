@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { TeamGoalMap } from "./team-goal-map";
 import { PayrollFeaturePreview } from "./payroll-visuals";
 import Link from "next/link";
 import reference from "../data/reference.json";
@@ -502,15 +503,13 @@ export function IntelligencePage() {
             </p>
             <h3>The story behind every outcome</h3>
             <p>
-              Follow a feature from customer need to design, implementation, and
-              delivery. See how the work fits together and trace the evidence
-              behind its impact.
+              See how each person’s work connects to a shared team goal.
+              Bring contributions from your connected tools into one view,
+              follow the collaboration, and understand what moves progress forward.
             </p>
             <GetStarted variant="button-brown" arrow />
           </div>
-          <div className="wf-wide-art">
-            <WorkforceFeatureArt kind="graph" />
-          </div>
+          <TeamGoalMap />
         </article>
         <article
           className="wide-feature intelligence wf-ai-feature"
