@@ -3003,3 +3003,17 @@
   .home-workforce-feature { grid-template-columns: minmax(0, 1fr); }
   .home-workforce-feature .button { white-space: normal; max-width: 100%; }
 }
+
+/* Product-preview title typography, shared across all card sizes. */
+:is(.wf-screen .wf-screen-heading, .wf-hero-art .wf-screen-heading,
+    .wf-feature-art .wf-screen-heading, .wf-wide-art .wf-screen-heading) h4,
+.compliance-preview .compliance-people-heading h4,
+.compliance-preview .compliance-filing-heading > strong,
+.payroll-preview .payroll-preview-heading > strong {
+  font-family: "Inter Display", Inter, Arial, sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+}

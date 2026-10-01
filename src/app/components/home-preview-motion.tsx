@@ -11,7 +11,7 @@ export function HomePreviewMotion() {
 
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const groups = Array.from(root.querySelectorAll<HTMLElement>(
-      ".hero-art, .payroll-art, .compliance-art, .metrics-art, .home-workforce-shot, .closing-art",
+      ".hero-art, .payroll-art, .compliance-art:not(.compliance-interactive-art), .metrics-art, .home-workforce-shot, .closing-art",
     ));
     const visible = new Set<HTMLElement>();
     const running = new Map<HTMLElement, Set<Animation>>();

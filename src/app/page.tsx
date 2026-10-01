@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CompliancePreview } from "./components/compliance-preview";
 import { HomePreviewMotion } from "./components/home-preview-motion";
 import { WorkforceFeatureArt } from "./components/workforce-visuals";
 import {
@@ -335,11 +336,8 @@ export default function Home() {
                 and pensions, and we file them with the right government
                 agencies on time!
               </p>
-              <div className="compliance-art">
-                <Artwork
-                  name="people"
-                  alt="Employee and contractor records for reliable compliance"
-                />
+              <div className="compliance-art compliance-interactive-art">
+                <CompliancePreview />
               </div>
             </article>
           </div>

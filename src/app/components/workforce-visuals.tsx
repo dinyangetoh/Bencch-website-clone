@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import { OriginalPeopleAvatar } from "./original-people-avatar";
 
 type VisualProps = { className?: string };
 function Progress({ value, tone = "green" }: { value: number; tone?: string }) {
@@ -524,16 +525,8 @@ function PreviewAvatar({
   name?: string;
   size?: string;
 }) {
-  return (
-    <Image
-      src={`/avatars/${name}.webp`}
-      width={72}
-      height={72}
-      alt=""
-      unoptimized
-      className={`wf-screen-avatar ${size}`}
-    />
-  );
+  const person = name === "contributor-david" ? "noah" : name === "contributor-nina" ? "david" : "james";
+  return <OriginalPeopleAvatar person={person} className={`wf-screen-avatar ${size}`} />;
 }
 export function WorkforceFeatureArt({
   kind,
