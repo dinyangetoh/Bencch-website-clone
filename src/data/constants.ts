@@ -1,5 +1,12 @@
 import { destination } from "@/lib/utils";
 
+export const BRAND_LOGOS = [
+  { file: "SoaPRo0jq2nrOtJY6ja9fqRyyY.svg", alt: "Quixana" },
+  { file: "U4vU4snbqYi3SE8MApOTWXkPCs.svg", alt: "Aethera" },
+  { file: "ew03tJnLMVEXD4cwN2nFlymH9mE.svg", alt: "Zenithia" },
+  { file: "p2zcZlHdhXHZ4tbrgKmZc9Wc.svg", alt: "Lumessa" },
+];
+
 export type FooterLink = { text: string; path: string };
 
 export const productLinks: FooterLink[] = [
@@ -12,6 +19,26 @@ export const audienceLinks: FooterLink[] = [
   { text: "Startups & Growing Teams", path: "startups" },
   { text: "Tech Consulting", path: "consulting" },
   { text: "Talent Outsourcing Firms", path: "talent" },
+];
+
+export const FOOTER_COLUMNS = [
+  {
+    title: "Products",
+    links: [...productLinks, { text: "Pricing", path: "pricing" }],
+  },
+  {
+    title: "Company",
+    links: [
+      { text: "About", path: "about" },
+      { text: "Blogs", path: "blog" },
+      { text: "Contact", path: "contact-02" },
+      {
+        text: "Blog Details",
+        path: "blog/how-to-build-an-emergency-fund-and-plan-for-the-future",
+      },
+    ],
+  },
+  { title: "Who we serve", links: audienceLinks },
 ];
 
 export const countryFlags = [

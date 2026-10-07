@@ -1,27 +1,7 @@
 import Link from "next/link";
 import { destination } from "@/lib/utils";
 import { Artwork } from "@/components/ui/Artwork";
-import { productLinks, audienceLinks } from "@/data/constants";
-
-const FOOTER_COLUMNS = [
-  {
-    title: "Products",
-    links: [...productLinks, { text: "Pricing", path: "pricing" }],
-  },
-  {
-    title: "Company",
-    links: [
-      { text: "About", path: "about" },
-      { text: "Blogs", path: "blog" },
-      { text: "Contact", path: "contact-02" },
-      {
-        text: "Blog Details",
-        path: "blog/how-to-build-an-emergency-fund-and-plan-for-the-future",
-      },
-    ],
-  },
-  { title: "Who we serve", links: audienceLinks },
-];
+import { FOOTER_COLUMNS } from "@/data/constants";
 
 export function Footer() {
   return (

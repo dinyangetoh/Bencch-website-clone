@@ -20,7 +20,7 @@ export async function generateMetadata({
   const post = posts.find((p) => p.slug === slug);
   const title = post ? post.title : "Article not found";
   const description = post ? post.description : "Bencch blog article";
-  
+
   return {
     title: title,
     description: description,
