@@ -41,3 +41,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.agents/
+add-metadata-2.js
+add-metadata.js
+fix-imports.js
+components.json
