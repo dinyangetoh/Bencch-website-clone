@@ -15,7 +15,7 @@ Open http://localhost:3000. Run `npm run lint` and `npm run build` for validatio
 
 The homepage, three product pages, three audience pages, pricing, demo request, blog listing and nine articles, contact, terms, and privacy are implemented locally. About and Resources remain links to the reference, as requested. Login opens the existing dashboard.
 
-Shared navigation and footer live in `src/app/components/site-chrome.tsx`. Route-aware card/section transitions live in `site-frame.tsx` and `page-motion.tsx`. The NEW announcement retains its animated border. All continuous and entrance animations respect reduced-motion preferences.
+Shared navigation and footer live in `src/app/components/site-chrome.tsx`. Route-aware card/section transitions live in `site-frame.tsx` and `PageMotion.tsx`. The NEW announcement retains its animated border. All continuous and entrance animations respect reduced-motion preferences.
 
 `src/app/[slug]/page.tsx` statically generates the main pages; `src/app/blog/[slug]/page.tsx` generates articles. Content is in `src/app/data/`. Layouts and interactions are in `components/marketing.tsx`, `components/page-interactions.tsx`, and `marketing.css`.
 

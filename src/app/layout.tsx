@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./marketing.css";
 import "./workforce.css";
-import { SiteFrame } from "@/components/modules/common/SiteFrame";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 
@@ -53,9 +52,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
-      <body>
-        <SiteFrame>{children}</SiteFrame>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

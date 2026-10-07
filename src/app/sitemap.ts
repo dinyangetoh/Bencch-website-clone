@@ -7,16 +7,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Static routes
   const staticRoutes = [
     "",
-    "/product-eor",
-    "/product-global-payroll",
-    "/product-workforce-intelligence",
+    "/eor",
+    "/global-payroll",
+    "/workforce-intelligence",
     "/consulting",
     "/startups",
     "/talent",
     "/blog",
     "/pricing",
     "/get-started",
-    "/contact-02",
+
     "/privacy",
     "/terms",
   ].map((route) => ({
@@ -37,3 +37,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...staticRoutes, ...blogRoutes];
 }
+

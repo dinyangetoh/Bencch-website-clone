@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { OriginalPeopleAvatar } from "@/components/modules/common/original-people-avatar";
-import { TEAM_OBJECTIVES, CONNECTION_PATHS } from "./TeamGoalMapData";
+import { OriginalPeopleAvatar } from "@/components/modules/common/OriginalPeopleAvatar";
+import { TEAM_OBJECTIVES, CONNECTION_PATHS } from "@/contents/TeamGoalMapData";
 
 export function TeamGoalMap() {
   const root = useRef<HTMLDivElement>(null);

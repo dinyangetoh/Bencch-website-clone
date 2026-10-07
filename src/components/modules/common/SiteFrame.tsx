@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import { Header } from "@/components/modules/common/Header";
 import { Footer } from "@/components/modules/common/Footer";
-import { PageMotion } from "./page-motion";
+import { ScrollAnimationObserver } from "./ScrollAnimationObserver";
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -11,7 +11,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       <Header key={pathname} />
       {children}
       <Footer />
-      <PageMotion key={`motion-${pathname}`} />
+      <ScrollAnimationObserver key={`motion-${pathname}`} />
     </>
   );
 }

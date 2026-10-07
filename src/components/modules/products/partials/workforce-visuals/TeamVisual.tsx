@@ -1,4 +1,4 @@
-import { Progress, People, Status, VisualProps } from "./shared";
+import { Progress, People, Status, VisualProps } from "./WorkforceVisualPrimitives";
 
 export function TeamVisual({ className = "" }: VisualProps) {
   return (

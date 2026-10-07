@@ -1,21 +1,21 @@
-import { HomePreviewMotion } from "./partials/HomePreviewMotion";
+import { HomeIllustrationAnimator } from "./partials/HomeIllustrationAnimator";
 import { HomeHero } from "./partials/HomeHero";
 import { HomeAudiences } from "./partials/HomeAudiences";
 import { HomeFeatures } from "./partials/HomeFeatures";
 import { HomeWorkflow } from "./partials/HomeWorkflow";
 import { HomeTestimonials } from "./partials/HomeTestimonials";
-import { HomeClosing } from "./partials/HomeClosing";
+import { HomeCallToAction } from "./partials/HomeCallToAction";
 
 export function HomePage() {
   return (
     <main id="main-content" className="home-page">
-      <HomePreviewMotion />
+      <HomeIllustrationAnimator />
       <HomeHero />
       <HomeAudiences />
       <HomeFeatures />
       <HomeWorkflow />
       <HomeTestimonials />
-      <HomeClosing />
+      <HomeCallToAction />
     </main>
   );
 }

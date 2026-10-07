@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { OriginalPeopleAvatar } from "@/components/modules/common/original-people-avatar";
+import { OriginalPeopleAvatar } from "@/components/modules/common/OriginalPeopleAvatar";
 
-import { employees, COMPLIANCE_FILINGS } from "./CompliancePreviewData";
+import { employees, COMPLIANCE_FILINGS } from "@/contents/CompliancePreviewData";
 
 const money = (value: number) => `₦${value.toLocaleString("en-NG")}`;
 

@@ -209,7 +209,7 @@
       "text": "Do you offer custom pricing for larger teams?"
     }
   ],
-  "product-global-payroll": [
+  "global-payroll": [
     {
       "tag": "h1",
       "text": "Run payroll globally for everyone on time"
@@ -383,7 +383,7 @@
       "text": "Do my team members get payslips automatically?"
     }
   ],
-  "product-eor": [
+  "eor": [
     {
       "tag": "h1",
       "text": "Process payroll and stay compliant from one platform"
@@ -525,7 +525,7 @@
       "text": "What happens if I need to offboard an employee?"
     }
   ],
-  "product-workforce-intelligence": [
+  "workforce-intelligence": [
     {
       "tag": "h1",
       "text": "See the work. Understand the impact."
@@ -938,3 +938,4 @@
     }
   ]
 }
+

@@ -91,7 +91,7 @@ export function HomeFeatures() {
             needed, and the evidence behind every shared outcome.
           </p>
           <Link
-            href="/product-workforce-intelligence"
+            href="/workforce-intelligence"
             className="button button-dark"
           >
             Explore Workforce Intelligence{" "}
@@ -108,3 +108,4 @@ export function HomeFeatures() {
     </section>
   );
 }
+

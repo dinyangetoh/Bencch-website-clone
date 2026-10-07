@@ -10,9 +10,9 @@ export const BRAND_LOGOS = [
 export type FooterLink = { text: string; path: string };
 
 export const productLinks: FooterLink[] = [
-  { text: "Global Payroll", path: "product-global-payroll" },
-  { text: "Employer of Record", path: "product-eor" },
-  { text: "Workforce Intelligence", path: "product-workforce-intelligence" },
+  { text: "Global Payroll", path: "global-payroll" },
+  { text: "Employer of Record", path: "eor" },
+  { text: "Workforce Intelligence", path: "workforce-intelligence" },
 ];
 
 export const audienceLinks: FooterLink[] = [
@@ -29,9 +29,7 @@ export const FOOTER_COLUMNS = [
   {
     title: "Company",
     links: [
-      { text: "About", path: "about" },
       { text: "Blogs", path: "blog" },
-      { text: "Contact", path: "contact-02" },
       {
         text: "Blog Details",
         path: "blog/how-to-build-an-emergency-fund-and-plan-for-the-future",
@@ -69,43 +67,43 @@ export const megaMenus: {
     links: [
       {
         title: "Global Payroll",
-        href: "/product-global-payroll",
+        href: "/global-payroll",
         description: "Pay your team, wherever they work.",
       },
       {
         title: "Employer of Record",
-        href: "/product-eor",
+        href: "/eor",
         description: "Payroll and statutory compliance, together.",
       },
       {
         title: "Workforce Intelligence",
-        href: "/product-workforce-intelligence",
+        href: "/workforce-intelligence",
         description: "Connect goals, contributions, and outcomes.",
       },
     ],
     explore: [
       {
         title: "Company overview",
-        href: "/product-workforce-intelligence#product-tour",
+        href: "/workforce-intelligence#product-tour",
       },
       {
         title: "Goals & key results",
-        href: "/product-workforce-intelligence#goals",
+        href: "/workforce-intelligence#goals",
       },
       {
         title: "Connected work graph",
-        href: "/product-workforce-intelligence#work-graph",
+        href: "/workforce-intelligence#work-graph",
       },
       {
         title: "People & contributions",
-        href: "/product-workforce-intelligence#contributions",
+        href: "/workforce-intelligence#contributions",
       },
-      { title: "Ask AI", href: "/product-workforce-intelligence#ask-ai" },
+      { title: "Ask AI", href: "/workforce-intelligence#ask-ai" },
       { title: "Pricing", href: "/pricing" },
     ],
     feature: "See the work. Understand the impact.",
     image: "",
-    href: "/product-workforce-intelligence",
+    href: "/workforce-intelligence",
   },
   {
     label: "Who we serve",
@@ -129,19 +127,18 @@ export const megaMenus: {
       },
     ],
     explore: [
-      { title: "Global payments", href: "/product-global-payroll" },
-      { title: "Local payroll", href: "/product-eor" },
+      { title: "Global payments", href: "/global-payroll" },
+      { title: "Local payroll", href: "/eor" },
       {
         title: "Team intelligence",
-        href: "/product-workforce-intelligence#product-tour",
+        href: "/workforce-intelligence#product-tour",
       },
-      { title: "Shared goals", href: "/product-workforce-intelligence#goals" },
+      { title: "Shared goals", href: "/workforce-intelligence#goals" },
       { title: "Compare plans", href: "/pricing" },
-      { title: "Talk to our team", href: "/contact-02" },
     ],
     feature: "Bring every team’s progress into view.",
     image: "",
-    href: "/product-workforce-intelligence",
+    href: "/workforce-intelligence",
   },
   {
     label: "Resources",
@@ -149,16 +146,13 @@ export const megaMenus: {
     heading: "Using Bencch",
     links: [
       { title: "Book a demo", href: "/get-started" },
-      { title: "Contact our team", href: "/contact-02" },
-      { title: "Resources", href: destination("contact-01") },
     ],
     explore: [
       { title: "Blog & news", href: "/blog" },
       {
         title: "Workforce Intelligence",
-        href: "/product-workforce-intelligence",
+        href: "/workforce-intelligence",
       },
-      { title: "About Bencch", href: destination("about") },
       { title: "Pricing", href: "/pricing" },
       { title: "Privacy policy", href: "/privacy" },
       { title: "Terms of service", href: "/terms" },
@@ -168,3 +162,4 @@ export const megaMenus: {
     href: "/blog/employee-engagement-strategies-that-actually-work",
   },
 ];
+

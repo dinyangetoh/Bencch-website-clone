@@ -1,4 +1,4 @@
-import { VisualProps } from "./shared";
+import { VisualProps } from "./WorkforceVisualPrimitives";
 import { CompanyVisual } from "./CompanyVisual";
 import { TeamVisual } from "./TeamVisual";
 import { GoalsVisual } from "./GoalsVisual";

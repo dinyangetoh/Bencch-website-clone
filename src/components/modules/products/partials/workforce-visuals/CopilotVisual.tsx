@@ -1,4 +1,4 @@
-import { VisualProps } from "./shared";
+import { VisualProps } from "./WorkforceVisualPrimitives";
 
 export function CopilotVisual({ className = "" }: VisualProps) {
   return (

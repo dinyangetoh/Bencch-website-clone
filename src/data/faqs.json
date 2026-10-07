@@ -25,7 +25,7 @@
       "answer": "Yes. Speak with our team about tailored pricing for higher contractor volumes or more complex payroll needs."
     }
   ],
-  "product-global-payroll": [
+  "global-payroll": [
     {
       "question": "Can I pay my entire team in one payroll run, even if they're in different countries?",
       "answer": "Yes, you approve once in your business currency. Bencch converts and routes the amounts to each team member in their preferred currency. One approval covers everyone."
@@ -51,7 +51,7 @@
       "answer": "Yes. After every payroll cycle, each contractor receives an automatic payment summary showing the full payment amount and currency. Payment history is accessible anytime via self-service."
     }
   ],
-  "product-eor": [
+  "eor": [
     {
       "question": "What is Employee of Record?",
       "answer": "Employee of Record is a payroll and statutory compliance service. Bencch processes payroll, calculates and remits deductions like PAYE, pension, and health insurance on your behalf so your employees are paid accurately and in full compliance with local law."
@@ -81,7 +81,7 @@
       "answer": "Bencch calculates final pay, including outstanding leave, prorated deductions, and applicable entitlements and completes all necessary filings."
     }
   ],
-  "product-workforce-intelligence": [
+  "workforce-intelligence": [
     {
       "question": "What does Workforce Intelligence bring together?",
       "answer": "Company goals, team objectives, key results, initiatives, individual contributions, shared outcomes, and the blockers that need attention. Move from the company overview into a team, goal, or person to explore the context."
@@ -202,3 +202,4 @@
     }
   ]
 }
+

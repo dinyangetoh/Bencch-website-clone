@@ -1,4 +1,4 @@
-import { People, Status, VisualProps } from "./shared";
+import { People, Status, VisualProps } from "./WorkforceVisualPrimitives";
 
 export function WorkGraphVisual({ className = "" }: VisualProps) {
   return (

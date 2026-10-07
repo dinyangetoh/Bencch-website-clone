@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { PreviewFrame, PreviewAvatar, Status, Progress } from "./shared";
-import { connectedTools, progressTeams, graphNodes } from "./data";
+import { PreviewFrame, PreviewAvatar, Status, Progress } from "./WorkforceVisualPrimitives";
+import { connectedTools, progressTeams, graphNodes } from "@/contents/WorkforceVisualsData";
 
 export function WorkforceFeatureArt({
   kind,

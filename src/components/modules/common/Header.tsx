@@ -68,17 +68,24 @@ export function Header() {
         className="nav-dropdown mega-dropdown"
         key={item.id}
         onPointerEnter={(event) => {
+          if (mobileOpen) return;
           if (event.pointerType === "mouse") {
             cancelClose();
             setDropdown(item.id);
           }
         }}
         onPointerLeave={(event) => {
+          if (mobileOpen) return;
           if (event.pointerType === "mouse") scheduleClose();
         }}
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node))
+          if (mobileOpen) return;
+          if (
+            event.relatedTarget &&
+            !event.currentTarget.contains(event.relatedTarget as Node)
+          ) {
             setDropdown((current) => (current === item.id ? null : current));
+          }
         }}
       >
         <button
@@ -86,9 +93,10 @@ export function Header() {
           id={`${item.id}-trigger`}
           aria-expanded={dropdown === item.id}
           aria-controls={`${item.id}-menu`}
-          onClick={() => {
+          onClick={(e) => {
+            e.preventDefault();
             cancelClose();
-            setDropdown(dropdown === item.id ? null : item.id);
+            setDropdown((current) => current === item.id ? null : item.id);
           }}
           onKeyDown={(event) => {
             if (event.key === "ArrowDown") {
@@ -189,7 +197,7 @@ export function Header() {
           aria-controls="main-navigation"
           aria-expanded={mobileOpen}
           onClick={() => {
-            setMobileOpen(!mobileOpen);
+            setMobileOpen((current) => !current);
             setDropdown(null);
           }}
         >
@@ -204,17 +212,11 @@ export function Header() {
         >
           {menu(megaMenus[0])}
           {menu(megaMenus[1])}
-          <Link href="/pricing" onPointerEnter={() => setDropdown(null)}>
+          <Link href="/pricing" onPointerEnter={() => !mobileOpen && setDropdown(null)}>
             Pricing
           </Link>
-          <Link
-            href={destination("about")}
-            onPointerEnter={() => setDropdown(null)}
-          >
-            About
-          </Link>
           {menu(megaMenus[2])}
-          <div className="nav-actions" onPointerEnter={() => setDropdown(null)}>
+          <div className="nav-actions" onPointerEnter={() => !mobileOpen && setDropdown(null)}>
             <Link
               className="button button-outline"
               href="https://bencch-dashboard.collectwire-dev.com/"

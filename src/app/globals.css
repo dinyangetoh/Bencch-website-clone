@@ -1497,7 +1497,7 @@ button:focus-visible {
 .compliance-people-window:hover .compliance-people-track, .compliance-people-window:focus .compliance-people-track { animation-play-state: paused; }
 .compliance-people-original, .compliance-people-copy { display: grid; gap: 10px; padding-bottom: 10px; }
 .compliance-person-row { display: flex; align-items: center; gap: 10px; background: white; border-radius: 18px; padding: 14px 12px; min-height: 74px; }
-.original-people-avatar { display: inline-block; border-radius: 50%; flex-shrink: 0; background-image: url("/assets/G8vp6plF6q5q1s9bLjyorsefMbc.png"); background-size: 900% 905%; background-position-x: 11.25%; }
+.OriginalPeopleAvatar { display: inline-block; border-radius: 50%; flex-shrink: 0; background-image: url("/assets/G8vp6plF6q5q1s9bLjyorsefMbc.png"); background-size: 900% 905%; background-position-x: 11.25%; }
 .original-avatar-david { background-position-y: 36.024845%; }
 .original-avatar-james { background-position-y: 58.385093%; }
 .original-avatar-noah { background-position-y: 80.745342%; }

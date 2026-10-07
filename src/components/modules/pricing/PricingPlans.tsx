@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { DemoButton } from "@/components/ui/DemoButton";
-import { PRICING_REGIONS, getPricingPlans } from "./PricingData";
+import { PRICING_REGIONS, getPricingPlans } from "@/contents/PricingData";
 
 export function PricingPlans() {
   const [region, setRegion] = useState(PRICING_REGIONS[0]);

@@ -1,4 +1,4 @@
-export * from "./shared";
+export * from "./WorkforceVisualPrimitives";
 export * from "./CompanyVisual";
 export * from "./TeamVisual";
 export * from "./GoalsVisual";
