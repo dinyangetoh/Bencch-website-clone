@@ -6,7 +6,7 @@ import { FeatureRow } from "@/components/modules/common/FeatureRow";
 import { FAQs } from "@/components/modules/common/FAQs";
 import { PageCTA } from "@/components/modules/common/PageCTA";
 
-import { portraits, CUSTOMER_RATING_LOGOS, audienceImages } from "@/contents/AudiencePageData";
+import { audienceImages } from "@/contents/AudiencePageData";
 import { MarketingHero } from "./MarketingHero";
 
 export function AudienceLayout({

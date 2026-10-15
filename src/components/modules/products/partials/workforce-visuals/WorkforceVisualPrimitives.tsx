@@ -78,5 +78,5 @@ export function PreviewAvatar({
   size?: string;
 }) {
   const person = name === "contributor-david" ? "noah" : name === "contributor-nina" ? "david" : "james";
-  return <OriginalPeopleAvatar person={person as any} className={`wf-screen-avatar ${size}`} />;
+  return <OriginalPeopleAvatar person={person} className={`wf-screen-avatar ${size}`} />;
 }

@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { destination } from "@/lib/utils";
 import { Artwork } from "@/components/ui/Artwork";
 import { GetStarted } from "@/components/ui/GetStarted";
 import { megaMenus } from "@/data/constants";

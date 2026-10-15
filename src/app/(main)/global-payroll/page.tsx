@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import reference from "@/data/reference.json";
-import { Picture } from "@/components/ui/Picture";
 import { FeatureRow } from "@/components/modules/common/FeatureRow";
 import { FAQs } from "@/components/modules/common/FAQs";
 import { PageCTA } from "@/components/modules/common/PageCTA";

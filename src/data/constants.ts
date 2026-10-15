@@ -1,4 +1,3 @@
-import { destination } from "@/lib/utils";
 
 export const BRAND_LOGOS = [
   { file: "SoaPRo0jq2nrOtJY6ja9fqRyyY.svg", alt: "Quixana" },

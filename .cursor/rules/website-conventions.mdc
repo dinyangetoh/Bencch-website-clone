@@ -1,0 +1,52 @@
+---
+description: Bencch marketing website — how the shared Bencch conventions apply here
+alwaysApply: true
+---
+
+# Bencch website conventions
+
+`.cursorrules` is shared with bencch-client-app-web. This file **overrides** it for
+this repo, which is a static marketing site (no auth, no app state).
+
+## What differs from the client app
+- **Layout lives under `src/`** (`@/*` → `./src/*`), not the repo root.
+- **No Redux / RTK Query / NextAuth.** Do not add them. Backend calls are plain
+  typed `fetch` helpers in `src/helpers/<domain>/api/`.
+- **No Server Actions or `app/api` route handlers for form posts.** `npm run build:sites`
+  produces a static export (`output: "export"`) that serves GET only. Forms POST
+  from the client to the backend.
+- **Tailwind utilities are not compiled** (there is no `postcss.config`). Classes like
+  `fixed`, `text-sm`, `text-destructive` do nothing. Style with plain CSS classes in
+  `src/app/globals.css` / `marketing.css`, as the rest of the site does.
+- Metadata routes (`robots.ts`, `sitemap.ts`) and any GET route handler must
+  `export const dynamic = "force-static"`.
+
+## Folder map
+| Path | Purpose |
+|---|---|
+| `src/app/(main)/…` | Routes. `page.tsx` stays thin (metadata + one module). |
+| `src/components/ui/` | Generic primitives (shadcn: kebab-case; custom: PascalCase, e.g. `LoaderButton.tsx`). |
+| `src/components/modules/<domain>/` | Page sections; `partials/` for module-only pieces; `common/` for shared sections. |
+| `src/contents/*Data.ts` | Copy, labels and option lists (`{ label, value }`). |
+| `src/models/` | API request/response types and enum value lists. No zod. |
+| `src/schemas/<domain>.ts` | zod schema + `export type XFormValues = z.infer<…>` directly below. |
+| `src/helpers/config/constants.ts` | Env-derived constants (`API_BASE_URL`). |
+| `src/helpers/api/errorHelpers.ts` | `ApiError`, `getErrorMessage`, `getValidationErrors`. |
+| `src/helpers/<domain>/api/` | Typed fetch helpers, e.g. `submitDemoRequest.ts`. |
+| `src/hooks/` | `useToast`, `useApiToast`. |
+| `__tests__/` | Tests sit in a `__tests__` folder next to the code (Vitest + RTL). |
+
+## Env
+- `NEXT_PUBLIC_API_URL` — client API base, same variable and value as bencch-client-app-web
+  (dev: `https://api.collectwire-dev.com/client`). Endpoints append a path: `/demo-requests`.
+- `NEXT_PUBLIC_SITE_URL` — canonical URL for metadata/sitemap.
+- Local values go in `.env.local` (gitignored); keep `.env.example` documented.
+  `NEXT_PUBLIC_*` is inlined at build time — rebuild after changing.
+
+## Forms
+- `react-hook-form` + `zodResolver(schema)`, typed `useForm<XFormValues>`. No `any`.
+- Backend enum values live in `models/`; UI labels map to them in `contents/`.
+- Feedback via `useApiToast()` (`successToast`, `errorToast(error, title)`); submit with `LoaderButton`.
+
+## Gate before pushing
+`npm run lint && npm run typecheck && npm test && npm run build && npm run build:sites`

@@ -7,6 +7,7 @@ import { PlatformStats } from "@/components/modules/products/PlatformStats";
 import { PageCTA } from "@/components/modules/common/PageCTA";
 import { PostCards } from "@/components/modules/blog/PostCards";
 import { RichText } from "@/components/modules/common/RichText";
+import { OG_IMAGE } from "@/helpers/config/constants";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return posts.map(({ slug }) => ({ slug }));
@@ -28,13 +29,13 @@ export async function generateMetadata({
       title: title,
       description: description,
       type: "article",
-      images: post ? [{ url: `/assets/${post.image}` }] : [],
+      images: post ? [{ url: `/assets/${post.image}` }] : [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: title,
       description: description,
-      images: post ? [`/assets/${post.image}`] : [],
+      images: post ? [`/assets/${post.image}`] : [OG_IMAGE],
     },
   };
 }

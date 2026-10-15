@@ -1,4 +1,4 @@
-import { Progress, People, Status, VisualProps } from "./WorkforceVisualPrimitives";
+import { Progress, People, VisualProps } from "./WorkforceVisualPrimitives";
 import { companyMetrics, companyTeams } from "@/contents/WorkforceVisualsData";
 
 export function CompanyVisual({ className = "" }: VisualProps) {
