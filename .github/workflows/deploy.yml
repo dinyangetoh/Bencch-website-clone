@@ -38,7 +38,7 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
 
       - name: Deploy to Netlify
-        run: npx --yes netlify-cli@27.10.2 deploy --prod --dir=out --site "$NETLIFY_SITE_ID" --message "${{ github.sha }}"
+        run: npx --yes netlify-cli@27.10.2 deploy --prod --no-build --dir=out --site "$NETLIFY_SITE_ID" --message "${{ github.sha }}"
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
