@@ -1,0 +1,669 @@
+# Bencch Client Web App — Cursor Rules
+
+## Core Principles
+
+- Think step-by-step before acting. Read the relevant section of `node_modules/next/dist/docs/` before writing any Next.js code — this is Next.js 16 with breaking changes from earlier versions.
+- Provide complete code. Never use `// ... rest of the code` or similar placeholders.
+- Only edit files directly relevant to the request.
+- Before implementing any UI component, reference the Figma design via the Figma MCP to extract layout, spacing, color tokens, and interaction states.
+- Every task must include tests. No component ships without a unit test. No RTK API module ships without an integration test.
+
+---
+
+## Technology Stack
+
+| Layer | Choice |
+|-------|--------|
+| Framework | Next.js 16 (App Router only — no `pages/` dir) |
+| Runtime | React 19, TypeScript 5 |
+| Styling | Tailwind CSS v4 (CSS-first config; no `tailwind.config.js`) |
+| State | Redux Toolkit + RTK Query (`@reduxjs/toolkit`, `react-redux`) |
+| Auth | NextAuth v5 / Auth.js — `auth.ts` config, `auth()` server helper |
+| Forms | `react-hook-form` + `zod` + `@hookform/resolvers` |
+| UI primitives | shadcn/ui (Radix-backed); `lucide-react` for icons |
+| Tables | `@tanstack/react-table` |
+| Charts | `chart.js` + `react-chartjs-2` |
+| Dates | `date-fns` only |
+| Payments | `@stripe/react-stripe-js` + `@stripe/stripe-js` |
+| Animation | `framer-motion`, `lottie-react` |
+| Formatter | Prettier (`npm run format` / `npm run format:check`) |
+| Unit / integration tests | Vitest + React Testing Library |
+| E2E tests | Cypress (`cypress/e2e/`) |
+| Package manager | npm |
+
+---
+
+## Directory Structure
+
+```
+app/
+  api/auth/[...nextauth]/     # Auth.js route handler
+  (main)/                     # Authenticated shell (route group, no URL segment)
+    dashboard/
+    billing/
+    payroll/
+    people/
+    integrations/
+    settings/
+    profile/
+  auth/                       # Public auth flows (excluded from middleware)
+    login/
+    signup/
+    forgot-password/
+  client/                     # Client registration / verification (excluded from middleware)
+    verification/
+components/
+  ui/
+    atoms/                    # shadcn/ui primitives, customised to Figma
+      __tests__/              # Unit tests for atoms
+    molecules/                # Composed widgets (SideModal, DataTable, ChartCard)
+      __tests__/              # Unit tests for molecules
+  modules/
+    auth/
+      partials/               # Child-only components for this module (PasswordRequirements, etc.)
+      __tests__/
+    billing/
+      partials/
+      __tests__/
+    common/                   # PageHeader, Sidebar — shared shell chrome
+      __tests__/
+    dashboard/
+      partials/
+      __tests__/
+    integrations/
+      partials/
+      __tests__/
+    payment/
+      partials/
+      __tests__/
+    payroll/
+      partials/
+      __tests__/
+    people/
+      partials/
+      __tests__/
+    profile/
+      partials/
+      __tests__/
+    settings/
+      partials/
+      __tests__/
+hooks/                        # Shared custom hooks (use*.ts)
+  __tests__/
+helpers/                      # pure utilities — domain subfolders for source (see helpers-patterns.mdc)
+  __tests__/                  # all helper tests (single boundary, like hooks/)
+  auth/
+  api/
+  config/
+  format/
+  geo/
+  onboarding/
+  people/
+  payroll/
+  profile/
+  compliance/
+  dashboard/
+lib/                          # Third-party client setup (stripe.ts, etc.)
+models/
+  client/                     # Client-scoped TypeScript types
+  team/                       # Team / contract TypeScript types
+redux/
+  api/
+    client/                   # Injected subdomain APIs (authApi, profileApi, …)
+      __tests__/              # Integration tests for client APIs
+    team/                     # Injected subdomain APIs (teamApi, contractApi, …)
+      __tests__/              # Integration tests for team APIs
+  slices/                     # UI / wizard state slices (not REST mirrors)
+  store.ts
+  hooks.ts                    # useAppDispatch, useAppSelector
+schemas/                      # Zod form validation schemas (one file per domain: auth.ts, payroll.ts, …)
+  __tests__/
+services/                     # Exception: `services/AuthService.ts` only (server-side login/MFA for NextAuth `authorize`). No other files; no client imports.
+types/                        # Ambient / shared type declarations
+docs/                         # Implementation plan and status
+cypress/
+  e2e/                        # Critical path E2E tests only
+middleware.ts                 # Auth.js middleware (repo root, next to package.json)
+auth.ts                       # Auth.js v5 config (repo root)
+```
+
+Path alias `@/` maps to the repo root (`tsconfig.json`). Always use `@/` imports — never relative paths that cross directory boundaries.
+
+---
+
+## Naming Conventions
+
+| Layer | Convention | Example |
+|-------|------------|---------|
+| URL segments (folders) | kebab-case | `forgot-password/`, `company-verification/` |
+| React components | PascalCase `.tsx` | `PayrollPage.tsx`, `LoginForm.tsx` |
+| Atom/molecule files (shadcn-style) | kebab-case | `dropdown-menu.tsx`, `input-otp.tsx` |
+| Custom hooks | `useThing.ts` | `useOnboardingFlow.ts`, `useToast.ts` |
+| Redux slices | `name.slice.ts` | `modal.slice.ts`, `payroll.slice.ts` |
+| RTK inject files | `domainApi.ts` | `teamApi.ts`, `payrollApi.ts` |
+| Model files | PascalCase | `Payroll.ts`, `Team.ts`, `Auth.ts` |
+| Constants / helpers | camelCase | `constants.ts`, `formatCurrency.ts` |
+| Test files | `ComponentName.test.tsx` at domain-boundary `__tests__/` | `components/modules/auth/__tests__/LoginForm.test.tsx` |
+
+---
+
+## Test Structure
+
+Tests live in a single `__tests__/` folder at each **domain boundary** — not beside every source file and never under nested folders like `partials/` or `external/`.
+
+| Source area | Test location |
+|---|---|
+| `components/ui/atoms/*` | `components/ui/atoms/__tests__/<name>.test.tsx` |
+| `components/ui/molecules/*` | `components/ui/molecules/__tests__/<name>.test.tsx` |
+| `components/modules/<domain>/**` (pages, partials, nested subfolders) | `components/modules/<domain>/__tests__/<name>.test.tsx` |
+| `hooks/*` | `hooks/__tests__/<name>.test.ts(x)` |
+| `helpers/<domain>/*` | `helpers/__tests__/<name>.test.ts` |
+| `schemas/*` | `schemas/__tests__/<name>.test.ts` |
+| `redux/api/<domain>/*` | `redux/api/<domain>/__tests__/<name>.test.ts` |
+
+```
+components/ui/atoms/
+  button.tsx
+  __tests__/
+    button.test.tsx
+
+components/modules/dashboard/
+  DashboardPage.tsx
+  partials/
+    QuickLinksCard.tsx
+  __tests__/
+    DashboardPage.test.tsx
+    QuickLinksCard.test.tsx
+
+redux/api/team/
+  teamApi.ts
+  __tests__/
+    teamApi.test.ts
+```
+
+E2E tests live in `cypress/e2e/` — completely separate from unit/integration tests.
+
+Vitest resolves `**/__tests__/**` automatically. No additional config needed.
+
+---
+
+## Component Hierarchy
+
+```
+atoms      →  shadcn/ui primitives (button, input, dialog, …)
+molecules  →  composed widgets from atoms (DataTable, SideModal, ChartCard)
+modules    →  feature UI aligned to a domain and its RTK API
+```
+
+- `page.tsx` files stay thin — they export metadata and render one module component.
+- Composition and hooks live in `components/modules/<domain>/`.
+- Prefer **feature-local hooks** only when logic is tightly coupled to one module and not reused.
+- Share behaviour across modules via `hooks/` (root level).
+
+---
+
+## Server vs Client Components
+
+Push `"use client"` as far down the tree as possible. Default to Server Components.
+
+| Use Server Component when | Use Client Component when |
+|---------------------------|---------------------------|
+| Fetching data on the server | Using `useState`, `useReducer`, `useEffect` |
+| Rendering static or session-derived content | Attaching event handlers (`onClick`, `onChange`) |
+| Accessing backend resources directly | Using browser-only APIs (`window`, `localStorage`) |
+| Reducing client bundle size | Using RTK Query hooks or Redux dispatch |
+| Using `auth()` from Auth.js | Using `useSession` from NextAuth |
+
+Rules:
+- `"use client"` and `"use server"` directives go on the **first line**, above all imports.
+- Never add `"use client"` to a layout or page that doesn't need it — it forces every child to be client-side.
+- Prefer passing data as props from a Server Component parent into a focused Client Component leaf.
+
+---
+
+## Server Actions
+
+Prefer Server Actions over API routes for form mutations that don't need optimistic UI:
+
+```ts
+// app/(main)/settings/actions.ts
+"use server";
+
+import { auth } from "@/auth";
+
+export async function updateProfile(data: ProfileFormValues) {
+  const session = await auth();
+  if (!session) throw new Error("Unauthorized");
+  // call backend directly
+}
+```
+
+Use RTK mutations when: the mutation triggers cache invalidation, needs optimistic updates, or is reused across multiple components.
+
+---
+
+## Route File Pattern
+
+```tsx
+// app/(main)/dashboard/page.tsx
+import { Metadata } from "next";
+import DashboardPage from "@/components/modules/dashboard/DashboardPage";
+
+export const metadata: Metadata = {
+  title: "Bencch | Dashboard",
+};
+
+const Page = async () => <DashboardPage />;
+export default Page;
+```
+
+---
+
+## Auth Pattern (NextAuth v5 / Auth.js)
+
+NextAuth v5 is a **breaking change** from v4. Key differences:
+
+```ts
+// auth.ts — single config at repo root
+import NextAuth from "next-auth";
+import Credentials from "next-auth/providers/credentials";
+
+export const { handlers, auth, signIn, signOut } = NextAuth({ ... });
+```
+
+```ts
+// app/api/auth/[...nextauth]/route.ts
+import { handlers } from "@/auth";
+export const { GET, POST } = handlers;
+```
+
+```ts
+// Server component — use auth() not getServerSession()
+import { auth } from "@/auth";
+const session = await auth();
+```
+
+```ts
+// middleware.ts
+export { auth as default } from "@/auth";
+export const config = { matcher: ["/((?!auth|client).*)"] };
+```
+
+Environment variables use `AUTH_SECRET` and `AUTH_URL` (not `NEXTAUTH_SECRET` / `NEXTAUTH_URL`).
+
+---
+
+## RTK Query Pattern
+
+See [`.cursor/rules/rtk-mutation-lifecycle.mdc`](.cursor/rules/rtk-mutation-lifecycle.mdc) for mutation/query `isLoading`, `isSuccess`, `isError`, `reset()`, and `useEffect` toast handling.
+
+Single `baseApi` in `redux/api/baseApi.ts`. All domain APIs inject endpoints into it:
+
+```ts
+// redux/api/team/teamApi.ts
+import baseApi from "@/redux/api/baseApi";
+
+export const teamApi = baseApi.injectEndpoints({
+  endpoints: (builder) => ({
+    listTeam: builder.query<TeamMember[], void>({
+      query: () => "/team",
+      providesTags: ["Team"],
+    }),
+  }),
+  overrideExisting: true,
+});
+
+export const { useListTeamQuery } = teamApi;
+```
+
+- Add `providesTags` / `invalidatesTags` consistently.
+- `prepareHeaders` in `baseApi` reads `Authorization` from `redux/slices/auth.slice` via `getState()` — populated by the `SessionBridge` in `app/provider.tsx`. Sync session → Redux with **`useLayoutEffect`** (not only `useEffect`) so `token` / `clientId` exist before child `useEffect` runs (e.g. RTK Query’s first fetch). Do **not** call `getSession()` inside `prepareHeaders`. Do **not** store tokens in `localStorage`. `clientId` in `auth.slice` is for UI/context only — not sent as an HTTP header.
+- Client components that fire authenticated queries on mount should use **`useAuthReady()`** from `hooks/useAuthReady.ts` and pass **`skip: skipAuthQueries`** until `status === "authenticated"` and `session.user.token` is set; merge **session loading** with **query loading** for skeleton UI. See **`.cursor/rules/api-loading-states.mdc`** for page/section/button tiers, RTK flag aliasing, error channels, and empty states.
+- All RTK endpoint request/response bodies must be typed (`models/`). **Opaque** request bodies are forbidden.
+- Endpoint paths in `query()` / `mutation()` must start with **`/`**.
+- New server-state data fetching always uses RTK Query. Do **not** add new files under `services/` except the maintained `AuthService.ts` scope above; migrate other legacy `services/*` to RTK.
+
+---
+
+## Tailwind v4
+
+Tailwind v4 uses a **CSS-first** configuration:
+
+```css
+/* app/globals.css */
+@import "tailwindcss";
+
+@theme {
+  --color-primary: oklch(…);
+  --radius-md: 0.5rem;
+  /* design tokens from Figma */
+}
+```
+
+- There is no `tailwind.config.js` in this project.
+- Design tokens come from Figma via the Figma MCP — extract them as CSS custom properties in `globals.css`.
+- Use `tailwind-merge` (`twMerge`) and `clsx` when combining conditional class strings.
+- Use `class-variance-authority` (`cva`) for variant definitions on atoms.
+- Prettier with `prettier-plugin-tailwindcss` auto-sorts class names — run `npm run format` before committing.
+
+---
+
+## shadcn/ui Usage
+
+1. Scaffold with the CLI: `npx shadcn@latest add <component>`
+2. Customise the output in `components/ui/atoms/` to match Figma designs and Bencch tokens.
+3. Never copy raw Radix UI code manually — always go through the shadcn CLI.
+4. Add `data-testid` to the root element of every atom.
+
+---
+
+## Figma MCP Usage
+
+Follow **[`.cursor/rules/figma-implementation-workflow.mdc`](.cursor/rules/figma-implementation-workflow.mdc)** for screenshot → spec JSON → mock UI → validate → API order.
+Enforce strict extraction and endpoint gates with **[`.cursor/rules/figma-fidelity-gate.mdc`](.cursor/rules/figma-fidelity-gate.mdc)**.
+
+Use the Figma MCP for every link the user supplies (`figma.com/design/…`). Do not guess layout, copy, or tokens when a file is reachable.
+
+### URL → MCP arguments
+
+From `https://www.figma.com/design/:fileKey/… ?node-id=521-110443`:
+
+- **`fileKey`**: the `:fileKey` segment (use **branchKey** instead if the URL is `…/design/:fileKey/branch/:branchKey/…`).
+- **`nodeId`**: take `node-id` and replace `-` with `:` → `521:110443`.
+
+### Tool order (read → screenshot → specify → implement → validate)
+
+1. **`get_metadata`** on `fileKey` + parent `nodeId` (section/page) for structure — child frames, sizes, layer names; count screens via **direct-child** frames where useful.
+2. **`get_design_context`** on **each discrete frame/panel/modal** (`nodeId` each). Parent sections alone are often too coarse for implementation detail.
+3. **`get_screenshot`** on each shipped frame (`maxDimension` higher when validating detail); **`contentsOnly: true`** only for isolated renders.
+4. Extract tokens into **`app/globals.css`** **`@theme`** before styling components; prefer **`var(--token)`** / theme utilities in TSX, not one-off hex.
+5. **Raster URLs from MCP expire** — download once into **`docs/`** or export from Figma for persistence; never embed MCP PNG URLs in production code.
+6. Prefer **`lucide-react`** for standard icons.
+7. If Figma MCP is **unreachable**, **stop** and ask — do not improvise layouts or tokens.
+8. One-line **`fileKey:nodeId`** comment on the implementing component when mapping is non-obvious.
+
+**Vectors from MCP (`get_design_context` asset URLs)**
+
+- **`Glob` / search `public/`** before saving — reuse existing SVG + wrapper component when the asset role matches.
+- Persist SVG under **`public/icons/<name>.svg`** (glyphs) or **`public/<area>/<name>.svg`** (wordmarks/illustrations); **kebab-case** filenames.
+- Never ship **`figma.com/api/mcp/asset`** URLs in TS/CSS — only **`src="/…"`** paths under **`public/`**.
+
+See also **[`.cursor/rules/figma-mcp-and-svg-assets.mdc`](.cursor/rules/figma-mcp-and-svg-assets.mdc)** for SVG/`next:image` molecule patterns.
+
+## SVG / brand assets
+
+| Kind | Location | Component pattern |
+|------|----------|-------------------|
+| Wordmarks / complex brand SVG | `public/<area>/<name>.svg` | **Molecule**: `next/image` + intrinsic `width`/`height`, `alt`, optional `priority`, default **`data-testid`** — see [`components/ui/molecules/BencchLogo.tsx`](components/ui/molecules/BencchLogo.tsx). |
+| Illustrations / PNG | `public/<area>/<name>.png` | Same **molecule** pattern when reused or intrinsic size matters. |
+| Custom icons (no Lucide equivalent) | `public/icons/<name>.svg` | **Atom**: thin wrapper or inline `<svg>` with **`currentColor`** where possible; **`aria-hidden`** if decorative. |
+
+**When to add a `BencchLogo`-style molecule**
+
+- Asset referenced **≥2 times**, or **`width`/`height`/`alt`/`priority`** must stay consistent — centralise **`PUBLIC_PATH`**, dimensions, and **`cn(className)`**.
+
+**Outside Figma MCP:** same **`public/`** + molecule rules apply to exports from designers or downloads — no unstable hot-linked URLs.
+
+---
+
+## Testing Requirements
+
+**Rule: test the logic, not the layout.**
+
+Before writing a test, ask: *"If I delete the decision-making code here, does this test catch the deletion — and would TypeScript or a working E2E already catch it anyway?"* If the answer is no, skip the test.
+
+### Write a test when at least one of these is true
+
+1. **Branching or transformation logic** — the function has `if`/`switch`, calculations, or maps/normalises an API shape into a TypeScript model. (`helpers/`, `schemas/`, hooks with orchestration.)
+2. **User interactions that drive state changes or API calls** — forms, multi-step wizards, dialogs with flow logic, permission-gated controls.
+3. **RTK endpoint contract** — verify the correct URL, method, headers, and `transformResponse` output. Every `redux/api/` inject file needs one.
+
+### Skip the test when
+
+- The file exports a constant, enum value, label map, icon path registry, or config object — TypeScript enforces the contract.
+- The component only renders markup (display cards, metric rows, empty states, page headers with no interaction, table shells, sheet shells) — the page-boundary test and E2E already cover this transitively.
+- You would be testing a shadcn primitive or library component rather than your own logic.
+- The only meaningful assertion would be `getByTestId` or `getByText` on a static string.
+
+### Helpers (`helpers/__tests__/`)
+
+Test functions with branching, calculation, or transformation logic. Examples that warrant tests: normalizers, formatters with edge cases, auth/session helpers with conditional paths, financial calculations.
+
+Do **not** test: constant files, label maps, enum definitions, icon registries, functions whose entire body is `return SOME_CONSTANT`.
+
+### RTK API (`redux/api/**/__tests__/`)
+
+Every inject file must have a test: mock HTTP, assert URL + method + headers, assert `transformResponse` output shape. Always required.
+
+### Hooks (`hooks/__tests__/`)
+
+Only when the hook adds orchestration or branching beyond a thin RTK passthrough.
+
+### Component tests (`components/modules/<domain>/__tests__/`)
+
+Test at the **page or flow boundary** — not per partial:
+- Empty state, populated state, primary user action.
+- Mock the domain hook or MSW at RTK — **not** both page and every child partial.
+- Use inline typed factory objects. No `fixtures/*.json` in component tests.
+
+Write a standalone partial test only when the partial owns significant logic that cannot be reached through the page test: multi-step forms, dialogs with their own API calls, permission-gated flows.
+
+### Atoms and molecules
+
+Only test atoms/molecules that have **custom interactive behaviour beyond the shadcn primitive** (e.g. a combobox with search, a multi-select with chips). Pure wrappers that only set a `className` or forward props do not need tests.
+
+### E2E (Cypress)
+
+Critical paths only (`cypress/e2e/`): login, dashboard shell load, primary happy-path flows. Add when a complete user flow exists — not per component.
+
+### Accessibility requirement
+
+Every interactive element must have:
+- Correct ARIA role (prefer native HTML elements)
+- Visible focus indicator (`focus-visible:ring-*`)
+- `aria-label` or visible label text for icon-only controls
+- `data-testid` on the root rendered element
+
+### data-testid convention
+
+```
+data-testid="<component>-<variant-or-role>"
+```
+
+Examples: `data-testid="button-primary"`, `data-testid="login-form"`, `data-testid="payroll-run-page"`.
+
+---
+
+## Branching & PR Discipline
+
+**Before starting any session:**
+
+1. Confirm a Jira ticket exists for the work (`COL-{id}`).
+2. Checkout a new branch from `main`:
+   - Feature: `feature/COL-{id}-{short-slug}` (e.g. `feature/COL-42-login-form`)
+   - Bug fix: `fix/COL-{id}-{short-slug}`
+   - Infrastructure: `chore/COL-{id}-{short-slug}`
+3. One ticket = one branch = one PR. Never bundle unrelated changes.
+
+**PR size guideline:**
+- If a PR touches more than ~15 **production** files, the scope is too broad — split the work into separate tickets. Display-only tests that contain no logic do not count toward this budget.
+- Use draft PRs while in progress. Mark ready only after the self-review gate passes.
+
+**PR description must include:**
+- Summary of what changed
+- How to test it locally (steps)
+- Jira ticket link: `COL-{id}`
+
+---
+
+## Self-Review Gate
+
+Run all of the following **before marking a PR ready for review**:
+
+```bash
+npm run lint              # Zero errors, zero warnings
+npm run check:conventions # Naming, schema placement, test coverage (also runs on pre-commit)
+npm run format:check      # No Prettier violations
+npm run test              # All pass — no skipped tests without an explanatory comment
+npm run build             # Clean build, no type errors
+```
+
+Or run the local CI subset in one command: `npm run validate` (lint + conventions + format + test).
+
+Then manually verify:
+- Every new interactive element has a `data-testid`
+- No forbidden imports introduced (`moment`, `lodash`, `@radix-ui/react-icons`, `React.FC`, `any`)
+- RSC boundaries are correct — no unnecessary `"use client"` on layouts or pages
+- Test files are at the correct domain-boundary `__tests__/` (not nested under `partials/` or `external/`)
+
+---
+
+## State Architecture
+
+- **RTK Query** — all server state (data fetching, caching, mutations).
+- **Redux slices** — UI-only cross-cutting state: modal open/close, wizard steps, selection context, **`auth` bridge** (`token`, `clientId` from session for `baseApi.prepareHeaders`). Not REST mirrors.
+- **`useState` / `useReducer`** — local component state that does not need to be shared.
+- Never duplicate server state into a slice.
+
+---
+
+## Forbidden Patterns
+
+| Pattern | Why | Alternative |
+|---------|-----|-------------|
+| `any` in TypeScript | Destroys type safety | Proper types in `models/` or inline generics |
+| `React.FC` | Loses `children` inference in React 19; adds noise | Plain function with typed props |
+| `console.log` | Noise in production | Remove before commit; use error boundaries for runtime errors |
+| `moment` | Maintenance-only; large bundle | `date-fns` |
+| `lodash` | Rarely needed in modern JS | Native array/object methods |
+| `@radix-ui/react-icons` | Duplicate icon source | `lucide-react` |
+| New files in `services/` (except scoped `AuthService.ts`) | Bypasses RTK; broad `services/` is deprecated | RTK `injectEndpoints`; only `login` / `verifyMfaLoginToken` in `services/AuthService.ts` for NextAuth `authorize` |
+| `localStorage` / `sessionStorage` for auth tokens | XSS exposure | NextAuth JWT cookie + `auth.slice` bridge |
+| `getSession()` inside `baseApi.prepareHeaders` | Wrong layer / churn | Read `state.auth` from `getState()` |
+| RTK bodies typed as opaque / untyped `unknown` where a contract exists | Breaks API guarantees | Types in `models/` |
+| RTK paths without a leading `/` | Fragile `fetchBaseQuery` joins | Always `"/resource"` |
+| `entities/types.d.ts` as domain types | Split-brain with `models/` | Use `models/` (and `types/` for ambient only) |
+| `useEffect` for data fetching | RTK handles this | RTK Query hooks (`useQuery`, `useMutation`) |
+| `getServerSession()` | NextAuth v4 API; removed in v5 | `auth()` from `@/auth` |
+| `NEXTAUTH_SECRET` / `NEXTAUTH_URL` env vars | NextAuth v4 convention | `AUTH_SECRET` / `AUTH_URL` |
+| Relative imports crossing directory boundaries | Hard to refactor | `@/` alias |
+| `import` from `legacy/` in shipped code | `legacy/` is excluded from `tsconfig` and reference-only | Port into `models/`, `redux/api/`, `components/`, etc. |
+| Literal GitHub / npm tokens committed in `.npmrc` | Credential leak | `@teamcollectwire:registry=…` and `_authToken=${NODE_AUTH_TOKEN}` only |
+| `// ... rest of the code` placeholders | Incomplete implementations | Full code always |
+| Co-located test files | Clutters component directories | Domain-boundary `__tests__/` folder |
+| Hardcoded country/currency lists for business forms | Drifts from supported markets; breaks validation | lib-utils + `ClientCountrySelect` / `UserCountrySelect` / currency selects |
+| `helpers/phoneCountries.ts` or `getCountries()` for signup/profile country | Full ISO list is wrong for client onboarding | `ClientCountryList` via lib-utils |
+| New `helpers/<file>.ts` at helpers root (not under a domain folder) | Unbounded flat helpers tree | `helpers/<domain>/<file>.ts` per `.cursor/rules/helpers-patterns.mdc` |
+
+---
+
+## Sources of Truth
+
+| Concern | Source |
+|---------|--------|
+| TypeScript domain types | `models/` |
+| Data fetching and cache | `redux/api/` (RTK Query) |
+| UI-only shared state | `redux/slices/` |
+| Shared hooks | `hooks/` |
+| Environment variables | `.env.local` (local), Vercel env (deployed) |
+| Design tokens | Figma (extracted to `app/globals.css`) |
+| Implementation plan | `docs/IMPLEMENTATION_PLAN.md` |
+| Task / progress tracking | `docs/IMPLEMENTATION_STATUS.md` |
+| API Reference | `docs/API_REFERENCE.md` |
+| Legacy reference code (read-only) | `legacy/` — **never import** into active modules |
+| Dashboard / demo JSON fixtures + TODO to replace | `fixtures/<domain>/*.json` with `TODO(COL-…)` at import sites |
+| `@teamcollectwire/lib-utils` | Declared dependency; local dev may use `file:stubs/teamcollectwire-lib-utils` when `NODE_AUTH_TOKEN` is unset; replace with GitHub Packages version for production parity |
+| Form validation schemas | `schemas/` (root-level, one file per domain) |
+
+---
+
+## Form Schemas Convention
+
+Zod schemas and their inferred form types live in `schemas/<domain>.ts` (root-level `schemas/` directory, one file per domain).
+
+Rules:
+- Export the schema as a named const: `export const loginSchema = z.object({...})`
+- Export the inferred type directly below: `export type LoginFormValues = z.infer<typeof loginSchema>`
+- Never define schemas inline in page or component files.
+- Shared validation rules live as an exported const in the same schema file (e.g. `passwordRules` in `schemas/auth.ts`).
+- Form types (e.g. `RegisterFormValues`) may include form-only fields (e.g. `confirmPassword`) that are stripped before sending to the API.
+- `models/` remains pure TypeScript API contracts — no `zod` imports.
+
+---
+
+## Component Discovery Rule
+
+Before writing any UI, ask in order:
+
+0. Does **lib-utils** already define the country, currency, role, or permission value? Use [`helpers/geo/countryOptions.ts`](helpers/geo/countryOptions.ts) / [`helpers/geo/currencyOptions.ts`](helpers/geo/currencyOptions.ts) and the country/currency select molecules — do not hardcode lists.
+1. Does an **atom** exist in `components/ui/atoms/`?
+2. Does a **molecule** exist in `components/ui/molecules/`? (see inventory below)
+3. Does a **partial** exist in `components/modules/<domain>/partials/`?
+4. Does a **legacy equivalent** exist in `legacy/components/`?
+
+Only create a new component if none of the above. Port from `legacy/` where applicable, improving patterns and adapting to the current design system.
+
+---
+
+## Module Partials Convention
+
+Child-only components (used in exactly one module) live in:
+
+```
+components/modules/<domain>/partials/<ComponentName>.tsx
+```
+
+- Not re-exported from the module index.
+- If a partial is needed in two or more modules, promote it to `components/ui/molecules/`.
+- Tests live in `components/modules/<domain>/__tests__/<ComponentName>.test.tsx`.
+
+---
+
+## Molecules Inventory
+
+Canonical list of reusable molecules. Check before building anything new.
+
+| Molecule | File | Purpose |
+|---|---|---|
+| `LoaderButton` | `components/ui/molecules/LoaderButton.tsx` | Button with loading spinner — use for all async form submits |
+| `PhoneInput` | `components/ui/molecules/PhoneInput.tsx` | Dial code Select + phone Input — use for all phone number fields |
+| `CircleFlag` | `components/ui/molecules/CircleFlag.tsx` | Country flag by ISO 3166-1 alpha-2 code |
+| `ClientCountrySelect` | `components/ui/molecules/ClientCountrySelect.tsx` | Client signup/KYB country (lib-utils `ClientCountryList`) |
+| `UserCountrySelect` | `components/ui/molecules/UserCountrySelect.tsx` | Employee/contractor country (lib-utils `UserCountryList`) |
+| `ClientCurrencySelect` | `components/ui/molecules/ClientCurrencySelect.tsx` | Client currency for selected client country |
+| `UserCurrencySelect` | `components/ui/molecules/UserCurrencySelect.tsx` | User currency for selected user country |
+| `DateRangePicker` | `components/ui/molecules/DateRangePicker.tsx` | Popover date range for analytics/toolbars |
+| `FilterDropdownMenu` | `components/ui/molecules/FilterDropdownMenu.tsx` | Multi-select filter dropdown (People, reports) |
+| `TablePagination` | `components/ui/molecules/TablePagination.tsx` | Showing N of total + page-size select + prev/next footer |
+| `InsetPanel` | `components/ui/molecules/InsetPanel.tsx` | Muted inset frame + borderless white inner card — tables, lists, chart bodies |
+| `SectionPanel` | `components/ui/molecules/SectionPanel.tsx` | Titled section (header + optional toolbar) wrapping `InsetPanel` |
+| `ContentWidthContainer` | `components/ui/molecules/ContentWidthContainer.tsx` | `variant` narrow/wide/full — Figma max-width band; see `.cursor/rules/content-width.mdc` |
+| `MultiStepWizardLayout` | `components/ui/molecules/MultiStepWizardLayout.tsx` | Wizard shell with `contentWidth` prop (same variants as `ContentWidthContainer`) |
+| `BencchLogo` | `components/ui/molecules/BencchLogo.tsx` | Brand wordmark via `next/image` on `public/logo/bencch-logo.svg` |
+| `GettingStartedCard` | `components/ui/molecules/GettingStartedCard.tsx` | Onboarding progress capsule (sidebar) |
+| `StatusDialog` | `components/ui/molecules/StatusDialog.tsx` | Figma success/status modal shell — icon, title, description, ≤2 CTAs |
+| `StatusDialogIcon` | `components/ui/molecules/StatusDialogIcon.tsx` | 48×48 modal hero icon via `next/image` |
+| `DialogActionFooter` | `components/ui/molecules/DialogActionFooter.tsx` | Dual-action dialog footer — secondary left, primary right, no full-width buttons |
+
+---
+
+## Import Order
+
+`"use client"` or `"use server"` directives go on the first line, **above all imports**:
+
+```tsx
+"use client";
+
+// 1. React / Next.js
+import { useState } from "react";
+import { Metadata } from "next";
+
+// 2. Third-party
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+
+// 3. Internal — absolute @/ imports
+import { Button } from "@/components/ui/atoms/button";
+import { useAppSelector } from "@/redux/hooks";
+import type { TeamMember } from "@/models/team/Team";
+```

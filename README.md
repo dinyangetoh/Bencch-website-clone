@@ -15,17 +15,28 @@ Open http://localhost:3000. Run `npm run lint` and `npm run build` for validatio
 
 The homepage, three product pages, three audience pages, pricing, demo request, blog listing and nine articles, contact, terms, and privacy are implemented locally. About and Resources remain links to the reference, as requested. Login opens the existing dashboard.
 
-Shared navigation and footer live in `src/app/components/site-chrome.tsx`. Route-aware card/section transitions live in `site-frame.tsx` and `page-motion.tsx`. The NEW announcement retains its animated border. All continuous and entrance animations respect reduced-motion preferences.
+Shared navigation and footer live in `src/app/components/site-chrome.tsx`. Route-aware card/section transitions live in `site-frame.tsx` and `PageMotion.tsx`. The NEW announcement retains its animated border. All continuous and entrance animations respect reduced-motion preferences.
 
 `src/app/[slug]/page.tsx` statically generates the main pages; `src/app/blog/[slug]/page.tsx` generates articles. Content is in `src/app/data/`. Layouts and interactions are in `components/marketing.tsx`, `components/page-interactions.tsx`, and `marketing.css`.
 
 Blog search, pricing tabs, FAQ accordions, responsive menus, and client-side form validation work without a backend. Reference article and legal copy includes template placeholder content and is retained for fidelity; replace it with approved Bencch content before a public launch.
 
-## Connecting the forms later
+## Demo request form
 
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_CONTACT_ENDPOINT` to the submission API URL, then rebuild. Until configured, forms make no network requests and clearly state that details have not been sent.
+The `/get-started` form posts to the Bencch client API: `POST ${NEXT_PUBLIC_API_URL}/demo-requests` (public, no auth). Copy `.env.example` to `.env.local` — dev uses `NEXT_PUBLIC_API_URL=https://api.collectwire-dev.com/client`, the same variable as bencch-client-app-web. `NEXT_PUBLIC_*` values are inlined at build time, so set them in the deploy environment and rebuild after changes.
 
-The endpoint receives a JSON POST with `kind` (`demo` or `contact`) and field names from `LeadForm`. Demo payloads contain `fullName`, `email`, `phone`, `company`, `teamComposition`, `headcount`, `timeline`, and a `features` array. Contact payloads contain `firstName`, `lastName`, `email`, `subject`, `message`, and an empty `features` array. A successful 2xx response clears the form and confirms delivery; network and non-2xx errors preserve the entered details. Configure CORS for cross-origin endpoints. Validate, rate-limit, and deliver messages on the backend; never put API secrets in public environment variables.
+- Payload contract and enum values: `src/models/DemoRequest.ts` (mirrors `SubmitDemoRequestDto` in the API docs).
+- Validation: `src/schemas/demoRequest.ts`. UI labels → API values: `src/contents/LeadFormData.ts`.
+- Request + errors: `src/helpers/demo-request/api/submitDemoRequest.ts`, `src/helpers/api/errorHelpers.ts`.
+- Feedback uses toasts (`useApiToast`). A 201 clears the form; errors keep the entered details.
+
+The request is made from the browser, so the API must allow the site's origin via CORS (including the local dev port).
+
+## Checks
+
+```sh
+npm run lint && npm run typecheck && npm test && npm run build && npm run build:sites
+```
 
 ## Optional Sites preview
 
