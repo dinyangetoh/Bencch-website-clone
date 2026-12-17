@@ -216,12 +216,12 @@ export function Header() {
           </Link>
           {menu(megaMenus[2])}
           <div className="nav-actions" onPointerEnter={() => !mobileOpen && setDropdown(null)}>
-            <Link
+            {/* <Link
               className="button button-outline"
               href="https://bencch-dashboard.collectwire-dev.com/"
             >
               Log in
-            </Link>
+            </Link> */}
             <GetStarted />
           </div>
         </nav>
